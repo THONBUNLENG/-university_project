@@ -18,7 +18,6 @@ class _MainHolderState extends State<MainHolder> {
 
   final List<Widget> _pages = const [
    HomeScreen(),
-    // MenuScreen(),
     Center(child: Text("Menu")),
   ];
 
@@ -47,7 +46,7 @@ class _MainHolderState extends State<MainHolder> {
 
     return Scaffold(
 
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: Colors.grey.shade200,
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
@@ -71,7 +70,7 @@ class _MainHolderState extends State<MainHolder> {
           ),
           onPressed: () {
             if (_isLoggedIn) {
-
+                // Navigator.push(context, MaterialPageRoute(builder: (context)=>));
             } else {
 
             }
@@ -91,10 +90,10 @@ class _MainHolderState extends State<MainHolder> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(0, "HOME".tr, Icons.home_rounded, AppColor.textColor),
+            _buildNavItem(0, "home".tr, Icons.home_rounded, AppColor.textColor),
             const SizedBox(width: 80),
 
-            _buildNavItem(1, "MORE".tr, Icons.grid_view_rounded, AppColor.textColor),
+            _buildNavItem(1, "more".tr, Icons.grid_view_rounded, AppColor.textColor),
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../../main.dart';
 import '../../../constants/app_color.dart';
 import '../../../constants/string_extension.dart';
@@ -34,7 +35,7 @@ class _ChangeLanguageScreenState extends State<ChangeLanguageScreen> {
           'select language'.tr,
           style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.bold,
-            color: isDark ? AppColor .white : AppColor.black,
+            color: isDark ? AppColor.white : AppColor.black,
           ),
         ),
       ),
@@ -49,9 +50,14 @@ class _ChangeLanguageScreenState extends State<ChangeLanguageScreen> {
             padding: const EdgeInsets.only(bottom: 16),
             child: ListTile(
               dense: true,
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 8,
+              ),
               tileColor: isDark
-                  ? (isSelected ? AppColor.white.withValues(alpha: 0.1) : AppColor.white.withValues(alpha: 0.05))
+                  ? (isSelected
+                        ? AppColor.white.withValues(alpha: 0.1)
+                        : AppColor.white.withValues(alpha: 0.05))
                   : AppColor.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
@@ -68,14 +74,13 @@ class _ChangeLanguageScreenState extends State<ChangeLanguageScreen> {
                 fontSize: 16,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                 color: isDark ? AppColor.white : AppColor.black,
-
               ),
               trailing: isSelected
                   ? const Icon(
-                Icons.check_circle,
-                color: AppColor.primaryColor,
-                size: 26,
-              )
+                      Icons.check_circle,
+                      color: AppColor.primaryColor,
+                      size: 26,
+                    )
                   : null,
               onTap: () {
                 translator.translate(lang['code']!);

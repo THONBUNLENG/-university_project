@@ -90,7 +90,6 @@ class _MyAppState extends State<MyApp> {
           theme: TAppTheme.lightTheme,
           darkTheme: TAppTheme.darkTheme,
           themeMode: currentMode,
-
           home: const SplashScreen(),
         );
       },
