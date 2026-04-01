@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app/src/home_page/loing_screen/loing_screen.dart';
 import '../constants/app_color.dart';
 import '../constants/string_extension.dart';
 import 'auth/auth_service.dart';
@@ -70,9 +71,12 @@ class _MainHolderState extends State<MainHolder> {
           ),
           onPressed: () {
             if (_isLoggedIn) {
-                // Navigator.push(context, MaterialPageRoute(builder: (context)=>));
+              // Navigator.push(context, MaterialPageRoute(builder: (context) => const DashboardPage()));
             } else {
-
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginPage()),
+              );
             }
           },
           child: const Icon(

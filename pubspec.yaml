@@ -45,7 +45,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/lottie/
     - assets/fonts/
     - assets/icon/
     - assets/images/
