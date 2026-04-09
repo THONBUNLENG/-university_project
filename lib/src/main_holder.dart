@@ -4,6 +4,7 @@ import '../constants/app_color.dart';
 import '../constants/string_extension.dart';
 import 'auth/auth_service.dart';
 import 'home_page/home_screen.dart';
+import 'home_page/loing_screen/profile_screen.dart';
 
 class MainHolder extends StatefulWidget {
   const MainHolder({super.key});
@@ -16,12 +17,6 @@ class _MainHolderState extends State<MainHolder> {
   int _selectedIndex = 0;
   bool _isLoggedIn = false;
   bool _loadingLoginStatus = true;
-
-  final List<Widget> _pages = const [
-   HomeScreen(),
-    Center(child: Text("Menu")),
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -30,12 +25,29 @@ class _MainHolderState extends State<MainHolder> {
 
   Future<void> _checkLoginStatus() async {
     final status = await AuthService.isLoggedIn();
+
     if (!mounted) return;
     setState(() {
       _isLoggedIn = status;
       _loadingLoginStatus = false;
     });
   }
+
+  void _onAuthChanged() {
+    _checkLoginStatus();
+  }
+
+  void _onNavTap(int index) {
+    setState(() => _selectedIndex = index);
+  }
+
+  List<Widget> get _pages => [
+    const HomeScreen(),
+    const Center(child: Text("More")),
+    _isLoggedIn
+        ? ProfileScreen(onLogout: _onAuthChanged)
+        : LoginPage(onLoginSuccess: _onAuthChanged),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -46,13 +58,10 @@ class _MainHolderState extends State<MainHolder> {
     }
 
     return Scaffold(
-
-      backgroundColor: Colors.grey.shade200,
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
       ),
-
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Container(
         height: 64,
@@ -63,30 +72,15 @@ class _MainHolderState extends State<MainHolder> {
           shape: BoxShape.circle,
         ),
         child: FloatingActionButton(
-
           backgroundColor: AppColor.buttonColor,
           elevation: 2,
           shape: const CircleBorder(
             side: BorderSide(color: Colors.white, width: 1.5),
           ),
-          onPressed: () {
-            if (_isLoggedIn) {
-              // Navigator.push(context, MaterialPageRoute(builder: (context) => const DashboardPage()));
-            } else {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const LoginPage()),
-              );
-            }
-          },
-          child: const Icon(
-            Icons.person_rounded,
-            color: Colors.white,
-            size: 30,
-          ),
+          onPressed: () => _onNavTap(2),
+          child: const Icon(Icons.person_rounded, color: Colors.white, size: 30),
         ),
       ),
-
       bottomNavigationBar: BottomAppBar(
         color: Colors.white,
         shape: const CircularNotchedRectangle(),
@@ -94,37 +88,32 @@ class _MainHolderState extends State<MainHolder> {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(0, "home".tr, Icons.home_rounded, AppColor.textColor),
+            _buildNavItem(0, "home".tr, Icons.home_rounded),
             const SizedBox(width: 80),
-
-            _buildNavItem(1, "more".tr, Icons.grid_view_rounded, AppColor.textColor),
+            _buildNavItem(1, "more".tr, Icons.grid_view_rounded),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildNavItem(int index, String label, IconData icon, Color color) {
+  Widget _buildNavItem(int index, String label, IconData icon) {
     bool isActive = _selectedIndex == index;
-
     return Expanded(
       child: InkWell(
-        onTap: () => setState(() => _selectedIndex = index),
+        onTap: () => _onNavTap(index),
         splashColor: Colors.transparent,
         highlightColor: Colors.transparent,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              color: isActive ? AppColor.buttonColor : color,
-            ),
+            Icon(icon, color: isActive ? AppColor.buttonColor : AppColor.textColor),
             const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
-                color: isActive ? AppColor.buttonColor : color,
+                color: isActive ? AppColor.buttonColor : AppColor.textColor,
                 fontSize: 10,
                 fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
               ),

@@ -1,25 +1,11 @@
 import 'package:flutter/material.dart';
-
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../widget_cus/text_widget.dart';
 
-void main() => runApp(const MyApp());
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(primarySwatch: Colors.indigo),
-      home: const LoginPage(),
-    );
-  }
-}
-
-// --- LOGIN PAGE ---
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  final VoidCallback? onLoginSuccess;
+
+  const LoginPage({super.key, this.onLoginSuccess});
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -28,176 +14,226 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final TextEditingController _idController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+
   bool _isLoading = false;
+  bool _isObscure = true;
+  String _selectedRole = '';
 
   void _login() async {
+    if (_selectedRole.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please select your role first!')),
+      );
+      return;
+    }
+
+    if (_idController.text.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please enter your ID!')),
+      );
+      return;
+    }
+
     setState(() => _isLoading = true);
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('isLoggedIn', true);
+    await prefs.setString('userRole', _selectedRole);
+    await prefs.setString('userID', _idController.text.trim());
 
     await Future.delayed(const Duration(seconds: 2));
 
-    String id = _idController.text.trim();
-
+    if (!mounted) return;
     setState(() => _isLoading = false);
 
-    if (id.startsWith('S')) {
-      _navigateTo(StudentDashboard(id: id));
-    } else if (id.startsWith('L')) {
-      _navigateTo(LecturerDashboard(id: id));
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Invalid ID. Use "S123" or "L123"')),
-      );
-    }
-  }
-
-  void _navigateTo(Widget screen) {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => screen),
-    );
+    widget.onLoginSuccess?.call();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Stack(
-            children: [
-                 Container(
-                     height: 330,
-                     width: 400,
-                     color: Colors.blue,
-                   child: Center(
-                     child: Image.asset('assets/images/logo.png',width: 200,height: 200,),
-                   ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            // --- Header ---
+            Container(
+              height: 280,
+              width: double. infinity,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xFF1565C0), Color(0xFF42A5F5)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
                 ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: SizedBox(
-              width: double.infinity,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(40),
+                  bottomRight: Radius.circular(40),
+                ),
+              ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  TextWidget('Login',fontSize: 28,),
-                  TextWidget('Please choose your role to login.')
+                  Image.asset('assets/images/logo.png', height: 100, width: 100),
+                  TextWidget(
+                    "School App",
+                    style: const TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  TextWidget(
+                    "Welcome back!",
+                    style: const TextStyle(fontSize: 14, color: Colors.white70),
+                  ),
                 ],
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 30,left: 30,top: 20),
-            child: Column(
-              children: [
-                TextField(
-                  controller: _idController,
-                  decoration: const InputDecoration(
-                    labelText: "Student ID *",
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.person),
+
+            Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 8),
+                  TextWidget(
+                    "Login",
+                    style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                   ),
-                ),
-                const SizedBox(height: 16),
-                TextField(
-                  controller: _passwordController,
-                  obscureText: true,
-                  decoration: const InputDecoration(
-                    labelText: "Password",
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.lock),
+                  TextWidget(
+                    "Please choose your role to login.",
+                    style: const TextStyle(color: Colors.grey),
                   ),
-                ),
-                const SizedBox(height: 24),
-                SizedBox(
-                  width: double.infinity,
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: _isLoading ? null : _login,
-                    child: _isLoading
-                        ? const CircularProgressIndicator(color: Colors.white)
-                        : const Text("LOGIN"),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      // Student
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => setState(() => _selectedRole = 'student'),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 300),
+                            padding: const EdgeInsets.symmetric(vertical: 20),
+                            decoration: BoxDecoration(
+                              color: _selectedRole == 'student' ? Colors.blue : Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: Colors.blue, width: 2),
+                              boxShadow: _selectedRole == 'student'
+                                  ? [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 12, offset: const Offset(0, 6))]
+                                  : [],
+                            ),
+                            child: Column(
+                              children: [
+                                Icon(Icons.face, size: 40,
+                                    color: _selectedRole == 'student' ? Colors.white : Colors.blue),
+                                const SizedBox(height: 8),
+                                Text(
+                                  "I'm a Student",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: _selectedRole == 'student' ? Colors.white : Colors.blue,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+
+                        ),
+                      ),
+
+                      const SizedBox(width: 16),
+
+                      // Lecturer
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => setState(() => _selectedRole = 'lecturer'),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 300),
+                            padding: const EdgeInsets.symmetric(vertical: 20),
+                            decoration: BoxDecoration(
+                              color: _selectedRole == 'lecturer' ? Colors.green : Colors.white,
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(color: Colors.green, width: 2),
+                              boxShadow: _selectedRole == 'lecturer'
+                                  ? [BoxShadow(color: Colors.green.withOpacity(0.4), blurRadius: 12, offset: const Offset(0, 6))]
+                                  : [],
+                            ),
+                            child: Column(
+                              children: [
+                                Icon(Icons.assignment_ind, size: 40,
+                                    color: _selectedRole == 'lecturer' ? Colors.white : Colors.green),
+                                const SizedBox(height: 8),
+                                Text(
+                                  "I'm a Lecturer",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: _selectedRole == 'lecturer' ? Colors.white : Colors.green,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-    );
-  }
-}
 
-// --- STUDENT DASHBOARD ---
-class StudentDashboard extends StatelessWidget {
-  final String id;
+                  const SizedBox(height: 28),
 
-  const StudentDashboard({super.key, required this.id});
+                  // --- ID Field ---
+                  TextField(
+                    controller: _idController,
+                    decoration: InputDecoration(
+                      labelText: _selectedRole == 'lecturer' ? "Lecturer ID *" : "Student ID *",
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      prefixIcon: const Icon(Icons.person),
+                      filled: true,
+                      fillColor: Colors.grey[100],
+                    ),
+                  ),
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("Student Portal"),
-        actions: [
-          IconButton(
-            onPressed: () => Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const LoginPage()),
-            ),
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.face, size: 100, color: Colors.blue),
-            Text("Welcome Student: $id", style: const TextStyle(fontSize: 20)),
-            const Padding(
-              padding: EdgeInsets.all(20.0),
-              child: Text("Here you can see your Grades and Attendance."),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
+                  const SizedBox(height: 16),
 
-// --- LECTURER DASHBOARD ---
-class LecturerDashboard extends StatelessWidget {
-  final String id;
+                  // --- Password Field ---
+                  TextField(
+                    controller: _passwordController,
+                    obscureText: _isObscure,
+                    decoration: InputDecoration(
+                      labelText: "Password",
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      prefixIcon: const Icon(Icons.lock),
+                      suffixIcon: IconButton(
+                        icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility, color: Colors.grey),
+                        onPressed: () => setState(() => _isObscure = !_isObscure),
+                      ),
+                      filled: true,
+                      fillColor: Colors.grey[100],
+                    ),
+                  ),
 
-  const LecturerDashboard({super.key, required this.id});
+                  const SizedBox(height: 28),
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("Lecturer Portal"),
-        backgroundColor: Colors.orange,
-        actions: [
-          IconButton(
-            onPressed: () => Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => const LoginPage()),
-            ),
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.assignment_ind, size: 100, color: Colors.orange),
-            Text("Welcome Lecturer: $id", style: const TextStyle(fontSize: 20)),
-            const Padding(
-              padding: EdgeInsets.all(20.0),
-              child: Text("Management Tools: Grade Students, Upload Material."),
+                  // --- Login Button ---
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      onPressed: _isLoading ? null : _login,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _selectedRole == 'lecturer' ? Colors.green : Colors.blue,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        elevation: 4,
+                      ),
+                      child: _isLoading
+                          ? const CircularProgressIndicator(color: Colors.white)
+                          : const Text(
+                        "LOGIN",
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),
