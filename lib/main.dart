@@ -3,12 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:school_app/src/splash_screen.dart';
 
+
 import 'constants/navigator_extension.dart';
 import 'light_dark_theme/theme.dart';
 import 'localization/locale_ch.dart';
 import 'localization/locale_en.dart';
 import 'localization/locale_km.dart';
-
 
 final FlutterLocalization translator = FlutterLocalization.instance;
 
@@ -90,6 +90,7 @@ class _MyAppState extends State<MyApp> {
           theme: TAppTheme.lightTheme,
           darkTheme: TAppTheme.darkTheme,
           themeMode: currentMode,
+
           home: const SplashScreen(),
         );
       },

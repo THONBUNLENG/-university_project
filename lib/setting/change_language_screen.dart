@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../main.dart';
 import '../../../constants/app_color.dart';
 import '../../../constants/string_extension.dart';
@@ -26,18 +25,19 @@ class _ChangeLanguageScreenState extends State<ChangeLanguageScreen> {
     final currentCode = translator.currentLocale?.languageCode;
 
     return Scaffold(
-      backgroundColor: isDark ? theme.scaffoldBackgroundColor : AppColor.white,
+      backgroundColor: isDark ? theme.scaffoldBackgroundColor : const Color(0xFFF9F9F9),
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
-        title: Text(
-          'select language'.tr,
-          style: theme.textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: isDark ? AppColor.white : AppColor.black,
-          ),
+        flexibleSpace: Container(
+          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
         ),
+        leading: const BackButton(color: AppColor.lightGold),
+        title: TextWidget(
+          "select language".tr,
+          color: AppColor.lightGold,
+          fontWeight: FontWeight.bold,
+        ),
+        centerTitle: true,
+        elevation: 0,
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
@@ -50,15 +50,10 @@ class _ChangeLanguageScreenState extends State<ChangeLanguageScreen> {
             padding: const EdgeInsets.only(bottom: 16),
             child: ListTile(
               dense: true,
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 8,
-              ),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               tileColor: isDark
-                  ? (isSelected
-                        ? AppColor.white.withValues(alpha: 0.1)
-                        : AppColor.white.withValues(alpha: 0.05))
-                  : AppColor.white,
+                  ? (isSelected ? Colors.white.withValues(alpha: 0.1) : Colors.white.withValues(alpha: 0.05))
+                  : Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
                 side: BorderSide(
@@ -73,14 +68,14 @@ class _ChangeLanguageScreenState extends State<ChangeLanguageScreen> {
                 lang['name']!,
                 fontSize: 16,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isDark ? AppColor.white : AppColor.black,
+                color: isDark ? Colors.white : Colors.black,
               ),
               trailing: isSelected
                   ? const Icon(
-                      Icons.check_circle,
-                      color: AppColor.primaryColor,
-                      size: 26,
-                    )
+                Icons.check_circle,
+                color: AppColor.primaryColor,
+                size: 26,
+              )
                   : null,
               onTap: () {
                 translator.translate(lang['code']!);

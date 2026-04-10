@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+
+
 import '../constants/app_color.dart';
 import '../constants/string_extension.dart';
 import 'auth/auth_service.dart';
 import 'home_page/home_screen.dart';
+import 'more/more_screen.dart';
 
 class MainHolder extends StatefulWidget {
   const MainHolder({super.key});
@@ -17,8 +20,9 @@ class _MainHolderState extends State<MainHolder> {
   bool _loadingLoginStatus = true;
 
   final List<Widget> _pages = const [
-   HomeScreen(),
-    Center(child: Text("Menu")),
+    HomeScreen(),
+    SizedBox.shrink(),
+    MenuScreen(),
   ];
 
   @override
@@ -38,6 +42,13 @@ class _MainHolderState extends State<MainHolder> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final Color navBarColor = isDark ? AppColor.surfaceColor : Colors.white;
+    final Color subTextColor = isDark ? Colors.white60 : Colors.black54;
+    final Color scaffoldBgColor = isDark
+        ? const Color(0xFF0F1115)
+        : const Color(0xFFFBFBFB);
     if (_loadingLoginStatus) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
@@ -45,8 +56,7 @@ class _MainHolderState extends State<MainHolder> {
     }
 
     return Scaffold(
-
-      backgroundColor: Colors.grey.shade200,
+      backgroundColor: scaffoldBgColor,
       body: IndexedStack(
         index: _selectedIndex,
         children: _pages,
@@ -57,43 +67,43 @@ class _MainHolderState extends State<MainHolder> {
         height: 64,
         width: 64,
         padding: const EdgeInsets.all(4),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          shape: BoxShape.circle,
-        ),
         child: FloatingActionButton(
-
-          backgroundColor: AppColor.buttonColor,
+          backgroundColor: navBarColor,
           elevation: 2,
           shape: const CircleBorder(
             side: BorderSide(color: Colors.white, width: 1.5),
           ),
           onPressed: () {
             if (_isLoggedIn) {
-                // Navigator.push(context, MaterialPageRoute(builder: (context)=>));
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(builder: (_) => const HomeProfileScreen()),
+              // );
             } else {
-
+              // Navigator.push(
+              //   context,
+              //   MaterialPageRoute(builder: (_) => const UnifiedLoginScreen()),
+              // ).then((_) => _checkLoginStatus());
             }
           },
-          child: const Icon(
+          child: Icon(
             Icons.person_rounded,
-            color: Colors.white,
+            color: _isLoggedIn ? AppColor.accentGold : subTextColor,
             size: 30,
           ),
         ),
       ),
 
       bottomNavigationBar: BottomAppBar(
-        color: Colors.white,
+        color: navBarColor,
         shape: const CircularNotchedRectangle(),
         notchMargin: 10.0,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            _buildNavItem(0, "home".tr, Icons.home_rounded, AppColor.textColor),
+            _buildNavItem(0, "HOME".tr, Icons.home_rounded, subTextColor),
             const SizedBox(width: 80),
-
-            _buildNavItem(1, "more".tr, Icons.grid_view_rounded, AppColor.textColor),
+            _buildNavItem(2, "MORE".tr, Icons.grid_view_rounded, subTextColor),
           ],
         ),
       ),
@@ -114,13 +124,13 @@ class _MainHolderState extends State<MainHolder> {
           children: [
             Icon(
               icon,
-              color: isActive ? AppColor.buttonColor : color,
+              color: isActive ? AppColor.accentGold : color,
             ),
             const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
-                color: isActive ? AppColor.buttonColor : color,
+                color: isActive ? AppColor.accentGold : color,
                 fontSize: 10,
                 fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
               ),

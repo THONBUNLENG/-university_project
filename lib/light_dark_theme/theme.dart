@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:school_app/light_dark_theme/text_field_theme.dart';
 import 'package:school_app/light_dark_theme/text_theme.dart';
 
-
 import '../constants/app_color.dart';
 import 'appbar_theme.dart';
 import 'bottom_sheet_theme.dart';

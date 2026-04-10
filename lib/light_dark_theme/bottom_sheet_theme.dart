@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:school_app/constants/app_color.dart';
+
+
+import '../constants/app_color.dart';
 
 class TBottomSheetTheme {
   TBottomSheetTheme._();

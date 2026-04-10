@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:school_app/constants/app_color.dart';
+
+import '../constants/app_color.dart';
 
 class TChipTheme {
   TChipTheme._();
@@ -14,7 +15,6 @@ class TChipTheme {
 
   static ChipThemeData darkChipTheme = const ChipThemeData(
     disabledColor: AppColor.lightChipTheme,
-
     labelStyle: TextStyle(color: AppColor.lightMode),
     selectedColor: AppColor.lightChipTheme,
     padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 12),
