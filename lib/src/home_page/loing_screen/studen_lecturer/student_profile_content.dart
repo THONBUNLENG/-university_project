@@ -1,0 +1,59 @@
+import 'package:flutter/material.dart';
+import 'package:school_app/widget_cus/text_widget.dart';
+
+class StudentProfileContent extends StatelessWidget {
+  final Color roleColor;
+  const StudentProfileContent({super.key, required this.roleColor});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            _buildMenuCard(Icons.person_add_alt_1, 'Attendance'),
+            _buildMenuCard(Icons.description_outlined, 'Leave'),
+            _buildMenuCard(Icons.calendar_month, 'Schedule'),
+          ],
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            _buildMenuCard(Icons.alarm, 'Exam'),
+            _buildMenuCard(Icons.fact_check_outlined, 'Result'),
+            _buildMenuCard(Icons.poll_outlined, 'Survey'),
+          ],
+        ),
+      ],
+    );
+  }
+  Widget _buildMenuCard(IconData icon, String title) {
+    return Expanded(
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 5),
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(15),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: roleColor, size: 28),
+            const SizedBox(height: 8),
+            TextWidget(
+              title,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
