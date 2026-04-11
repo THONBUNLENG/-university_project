@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/attendance.dart';
 import 'package:school_app/widget_cus/text_widget.dart';
 
 class StudentProfileContent extends StatelessWidget {
@@ -11,23 +12,35 @@ class StudentProfileContent extends StatelessWidget {
       children: [
         Row(
           children: [
-            _buildMenuCard(Icons.person_add_alt_1, 'Attendance'),
-            _buildMenuCard(Icons.description_outlined, 'Leave'),
-            _buildMenuCard(Icons.calendar_month, 'Schedule'),
+            _buildMenuCard(Icons.person_add_alt_1, 'Attendance',(){
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>AttendanceDetailScreen()));
+            }),
+            _buildMenuCard(Icons.description_outlined, 'Leave',(){
+
+            }),
+            _buildMenuCard(Icons.calendar_month, 'Schedule',(){
+
+            }),
           ],
         ),
         const SizedBox(height: 12),
         Row(
           children: [
-            _buildMenuCard(Icons.alarm, 'Exam'),
-            _buildMenuCard(Icons.fact_check_outlined, 'Result'),
-            _buildMenuCard(Icons.poll_outlined, 'Survey'),
+            _buildMenuCard(Icons.alarm, 'Exam',(){
+
+            }),
+            _buildMenuCard(Icons.fact_check_outlined, 'Result',(){
+
+            }),
+            _buildMenuCard(Icons.poll_outlined, 'Survey',(){
+
+            }),
           ],
         ),
       ],
     );
   }
-  Widget _buildMenuCard(IconData icon, String title) {
+  Widget _buildMenuCard(IconData icon, String title,VoidCallback onTap) {
     return Expanded(
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 5),
@@ -43,15 +56,22 @@ class StudentProfileContent extends StatelessWidget {
             ),
           ],
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: roleColor, size: 28),
-            const SizedBox(height: 8),
-            TextWidget(
-              title,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(15),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, color: roleColor, size: 28),
+                const SizedBox(height: 8),
+                TextWidget(
+                  title,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

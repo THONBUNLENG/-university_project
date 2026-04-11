@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/lecturer/class_schedule.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/lecturer_profile_content.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/notification.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment_student.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/wallet/pin_entry_screen.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student_profile_content.dart';
+import 'package:school_app/widget_cus/text_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -63,6 +64,7 @@ class ProfileScreen extends StatelessWidget {
                             padding: const EdgeInsets.all(16.0),
                             child: Row(
                               children: [
+                                // រូបភាព Profile
                                 CircleAvatar(
                                   radius: 30,
                                   backgroundColor: Colors.white,
@@ -73,10 +75,28 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 15),
-                                const Text(
-                                  "ឈ្មោះអ្នកប្រើប្រាស់",
-                                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+
+                                // ឈ្មោះអ្នកប្រើប្រាស់
+                                Expanded(
+                                  child: TextWidget(
+                                    "ឈ្មោះអ្នកប្រើប្រាស់",
+                                    style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white,
+                                    ),
+                                  ),
                                 ),
+                                if (isStudent)
+                                  IconButton(
+                                    onPressed: () {
+                                      Navigator.push(context, MaterialPageRoute(builder: (context)=> NotificationScreen()));
+                                    },
+                                    icon: const Icon(
+                                      Icons.notification_add,
+                                      color: Colors.white,
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
@@ -84,7 +104,6 @@ class ProfileScreen extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
-                              // បង្ហាញតែពេលជា Student ប៉ុណ្ណោះ
                               if (isStudent) ...[
                                 _profile(
                                   icon: Icons.payment,
@@ -137,7 +156,6 @@ class ProfileScreen extends StatelessWidget {
                       _settingTile(icon: Icons.language_rounded, label: "Language", color: Colors.teal, onTap: () {}),
 
                       const SizedBox(height: 20),
-
                       SizedBox(
                         width: double.infinity,
                         height: 52,
