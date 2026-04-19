@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:school_app/src/home_page/quick_access/university_overview/purpose_screen.dart';
+import 'package:school_app/src/home_page/quick_access/university_overview/study_at_beltei_screen.dart';
 import 'package:school_app/src/home_page/quick_access/university_overview/vision_mission_goal_screen.dart';
 import 'package:school_app/widget_cus/text_widget.dart';
 
@@ -30,13 +31,11 @@ class _UniversityOverviewScreenState extends State<UniversityOverviewScreen> {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           'University Overview',
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.w500,
           fontSize: 22,
         ),
@@ -107,7 +106,9 @@ class _UniversityOverviewScreenState extends State<UniversityOverviewScreen> {
             title: 'Why Study At BELTEI-IU',
             cardColor: cardColor,
             textColor: textColor,
-            onTap: () {},
+            onTap: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => AccreditationScreen()));
+            },
           ),
         ],
       ),

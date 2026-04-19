@@ -27,13 +27,11 @@ class _ChangeLanguageScreenState extends State<ChangeLanguageScreen> {
     return Scaffold(
       backgroundColor: isDark ? theme.scaffoldBackgroundColor : const Color(0xFFF9F9F9),
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           "select language".tr,
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
         ),
         centerTitle: true,

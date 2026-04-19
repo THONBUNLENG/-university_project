@@ -77,18 +77,15 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
         return Scaffold(
           backgroundColor: bgColor,
           appBar: AppBar(
-            flexibleSpace: Container(
-              decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-            ),
-            iconTheme: const IconThemeData(color: AppColor.lightGold),
-            title: Text(
+            backgroundColor: AppColor.backgroundColor,
+            leading: const BackButton(color: AppColor.white),
+            iconTheme: const IconThemeData(color: AppColor.accentGold),
+            title: TextWidget(
               'NEWS DETAIL'.tr,
-              style: TextStyle(
-                color: AppColor.lightGold,
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-                letterSpacing: 1.2,
-              ),
+              color: AppColor.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+              letterSpacing: 1.2,
             ),
             centerTitle: true,
             elevation: 0,
@@ -106,14 +103,11 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      TextWidget(
                         item.title,
-                        style: TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w900,
-                          color: isDark ? Colors.white : AppColor.primaryColor,
-                          height: 1.3,
-                        ),
+                        fontSize: 22,
+                        fontWeight: FontWeight.w900,
+                        color: isDark ? Colors.white : AppColor.primaryColor,
                       ),
                       const SizedBox(height: 15),
                       _buildMetadata(item),
@@ -153,10 +147,6 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
         width: double.infinity,
         decoration: BoxDecoration(
           color: isDark ? Colors.black : Colors.white,
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(30),
-            bottomRight: Radius.circular(30),
-          ),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.1),
@@ -166,10 +156,6 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
           ],
         ),
         child: ClipRRect(
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(30),
-            bottomRight: Radius.circular(30),
-          ),
           child: CachedNetworkImage(
             imageUrl: item.images.first,
             height: 260,
@@ -204,20 +190,19 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
           color: AppColor.accentGold,
         ),
         const SizedBox(width: 6),
-        Text(
+        TextWidget(
           item.date,
-          style: const TextStyle(
-            color: Colors.grey,
-            fontSize: 12,
-            fontWeight: FontWeight.bold,
-          ),
+          color: Colors.grey,
+          fontSize: 12,
+          fontWeight: FontWeight.bold,
         ),
         const SizedBox(width: 20),
         const Icon(Icons.remove_red_eye_rounded, size: 16, color: Colors.grey),
         const SizedBox(width: 6),
-        Text(
+        TextWidget(
           '${item.views} ${"views".tr}',
-          style: const TextStyle(color: Colors.grey, fontSize: 12),
+          color: Colors.grey,
+          fontSize: 12,
         ),
       ],
     );
@@ -255,9 +240,10 @@ class _NewsDetailScreenState extends State<NewsDetailScreen> {
                 ),
               ],
             ),
-            Text(
+            TextWidget(
               "${currentPage + 1} / ${galleryImages.length}",
-              style: const TextStyle(color: Colors.grey, fontSize: 12),
+              color: Colors.grey,
+              fontSize: 12,
             ),
           ],
         ),

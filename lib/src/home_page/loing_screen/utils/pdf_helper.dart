@@ -1,16 +1,17 @@
 import 'dart:io';
-import 'package:pdf/widgets.dart' as pw;
+
 import 'package:path_provider/path_provider.dart';
+import 'package:pdf/widgets.dart' as pw;
 
 Future<File> generateInvoicePdf(Map<String, dynamic> data) async {
   final pdf = pw.Document();
 
   pdf.addPage(
     pw.Page(
-      build: (context) => pw.Column(
+      build: (pw.Context context) => pw.Column(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.Text("INVOICE", style: pw.TextStyle(fontSize: 24)),
+          pw.Text("INVOICE", style: pw.TextStyle(fontSize: 24, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 20),
 
           pw.Text("Ref: ${data['ref']}"),
@@ -26,9 +27,8 @@ Future<File> generateInvoicePdf(Map<String, dynamic> data) async {
       ),
     ),
   );
-
   final dir = await getApplicationDocumentsDirectory();
-  final file = File("${dir.path}/invoice.pdf");
+  final file = File("${dir.path}/invoice_${data['ref']}.pdf");
 
   await file.writeAsBytes(await pdf.save());
 

@@ -5,6 +5,8 @@ import '../constants/app_color.dart';
 import '../constants/string_extension.dart';
 import 'auth/auth_service.dart';
 import 'home_page/home_screen.dart';
+import 'home_page/loing_screen/loing_screen.dart';
+import 'home_page/loing_screen/profile_screen.dart';
 import 'more/more_screen.dart';
 
 class MainHolder extends StatefulWidget {
@@ -75,15 +77,15 @@ class _MainHolderState extends State<MainHolder> {
           ),
           onPressed: () {
             if (_isLoggedIn) {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(builder: (_) => const HomeProfileScreen()),
-              // );
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ProfileScreen ()),
+              );
             } else {
-              // Navigator.push(
-              //   context,
-              //   MaterialPageRoute(builder: (_) => const UnifiedLoginScreen()),
-              // ).then((_) => _checkLoginStatus());
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const LoginPage ()),
+              ).then((_) => _checkLoginStatus());
             }
           },
           child: Icon(

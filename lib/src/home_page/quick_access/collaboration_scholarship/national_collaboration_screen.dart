@@ -19,14 +19,12 @@ class NationalCollaborationScreen extends StatelessWidget {
           ? const Color(0xFF121212)
           : const Color(0xFFF8F9FA),
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
 
         title: TextWidget(
           "National Collaboration",
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
         ),
         centerTitle: true,
@@ -238,17 +236,15 @@ class _CollaborationWebViewState extends State<CollaborationWebView> {
         toolbarHeight: 70,
         title: TextWidget(
           widget.title,
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontSize: 16,
           maxLines: 2,
           textAlign: TextAlign.center,
           fontWeight: FontWeight.bold,
         ),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
+        backgroundColor: AppColor.backgroundColor,
         centerTitle: true,
-        leading: const BackButton(color: AppColor.lightGold),
+        leading: const BackButton(color: AppColor.white),
       ),
       body: Stack(
         children: [

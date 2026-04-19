@@ -13,13 +13,11 @@ class PurposeScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: isDark ? Colors.black : Colors.white,
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           'Purpose',
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.w500,
           fontSize: 22,
         ),
@@ -95,7 +93,7 @@ class PurposeScreen extends StatelessWidget {
                   title,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                    color: isDark ? Colors.white : Colors.black
+                  color: isDark ? Colors.white : Colors.black,
                 ),
               ),
             ],
@@ -132,7 +130,7 @@ class PurposeScreen extends StatelessWidget {
         name,
         fontSize: 12,
         fontWeight: FontWeight.bold,
-          color: isDark ? Colors.white : Colors.black
+        color: isDark ? Colors.white : Colors.black,
       ),
     );
   }

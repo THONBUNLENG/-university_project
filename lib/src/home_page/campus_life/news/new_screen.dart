@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:school_app/widget_cus/text_widget.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../../../../constants/app_color.dart';
@@ -41,19 +42,16 @@ class _NewsScreenState extends State<NewsScreen> {
       child: Scaffold(
         backgroundColor: bgColor,
         appBar: AppBar(
-          flexibleSpace: Container(
-            decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-          ),
-          iconTheme: const IconThemeData(color: AppColor.lightGold),
+          backgroundColor: AppColor.backgroundColor,
+          leading: const BackButton(color: AppColor.white),
+          iconTheme: const IconThemeData(color: AppColor.white),
           elevation: 0,
-          title: Text(
+          title: TextWidget(
             'NEWS'.tr,
-            style: TextStyle(
-              color: AppColor.lightGold,
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              letterSpacing: 1.2,
-            ),
+            color: AppColor.white,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
+            letterSpacing: 1.2,
           ),
           centerTitle: true,
         ),
@@ -116,7 +114,7 @@ class _NewsScreenState extends State<NewsScreen> {
             ),
             Container(
               decoration: const BoxDecoration(
-                gradient: BrandGradient.luxury,
+                color: AppColor.backgroundColor,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black26,
@@ -280,15 +278,13 @@ class _NewsScreenState extends State<NewsScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                TextWidget(
                   item.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 13,
-                    color: isDark ? Colors.white : AppColor.primaryColor,
-                  ),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 13,
+                  color: isDark ? Colors.white : AppColor.primaryColor,
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -299,9 +295,9 @@ class _NewsScreenState extends State<NewsScreen> {
                       color: AppColor.accentGold,
                     ),
                     const SizedBox(width: 4),
-                    Text(
+                    TextWidget(
                       item.date,
-                      style: const TextStyle(fontSize: 10, color: Colors.grey),
+                      fontSize: 10, color: Colors.grey,
                     ),
                     const Spacer(),
                     const Icon(
@@ -310,9 +306,9 @@ class _NewsScreenState extends State<NewsScreen> {
                       color: Colors.grey,
                     ),
                     const SizedBox(width: 4),
-                    Text(
+                    TextWidget(
                       '${item.views}',
-                      style: const TextStyle(fontSize: 10, color: Colors.grey),
+                      fontSize: 10, color: Colors.grey,
                     ),
                   ],
                 ),
@@ -426,21 +422,16 @@ class _NewsHeaderSectionState extends State<NewsHeaderSection> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
+                            TextWidget(
                               item["title"] ?? '',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 24,
-                                // Adjusted slightly for better fit
-                                fontWeight: FontWeight.bold,
-                              ),
+                              color: Colors.white,
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
                             ),
-                            Text(
+                            TextWidget(
                               item["subtitle"] ?? '',
-                              style: const TextStyle(
-                                color: Colors.white70,
-                                fontSize: 14,
-                              ),
+                              color: Colors.white70,
+                              fontSize: 14,
                             ),
                           ],
                         ),
@@ -457,13 +448,11 @@ class _NewsHeaderSectionState extends State<NewsHeaderSection> {
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(20),
                           ),
-                          child: Text(
+                          child: TextWidget(
                             (item["desc"] ?? '').replaceAll('\n', ' '),
-                            style: const TextStyle(
-                              color: Colors.black,
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                            ),
+                            color: Colors.black,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),

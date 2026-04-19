@@ -33,13 +33,11 @@ class _SocilaMediaScreenState extends State<SocilaMediaScreen> {
           ? const Color(0xFF121212)
           : const Color(0xFFF8F9FA),
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+     backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           "facebook_page".tr,
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
         ),
         centerTitle: true,

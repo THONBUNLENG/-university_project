@@ -50,7 +50,7 @@ class _MenuScreenState extends State<MenuScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 20),
               decoration: const BoxDecoration(
-                color: AppColor.primaryColor,
+                color: AppColor.backgroundColor,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(24),
                   topRight: Radius.circular(24),
@@ -149,12 +149,10 @@ class _MenuScreenState extends State<MenuScreen> {
       backgroundColor: scaffoldBgColor,
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
+        backgroundColor: AppColor.backgroundColor,
         title: TextWidget(
           ('more'.tr),
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
           fontSize: 18,
           letterSpacing: 1.2,
@@ -176,14 +174,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 dividerColor,
                 () {},
               ),
-              // _buildMenuTile(
-              //   Icons.auto_awesome_outlined,
-              //   'faq',
-              //   AppColor.accentGold,
-              //   textColor,
-              //   dividerColor,
-              //   () {},
-              // ),
+
               _buildMenuTile(
                 Icons.menu_book_rounded,
                 'how_to_use',

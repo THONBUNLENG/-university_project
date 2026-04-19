@@ -50,13 +50,11 @@ class _BeltelCampusOneScreenState extends State<BeltelCampusOneScreen> {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+    backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           "BELTEI International University",
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
         ),
         centerTitle: true,

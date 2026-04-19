@@ -10,7 +10,8 @@ class BeltelGroupLocationScreen extends StatefulWidget {
   const BeltelGroupLocationScreen({super.key});
 
   @override
-  State<BeltelGroupLocationScreen> createState() => _BeltelGroupLocationScreenState();
+  State<BeltelGroupLocationScreen> createState() =>
+      _BeltelGroupLocationScreenState();
 }
 
 class _BeltelGroupLocationScreenState extends State<BeltelGroupLocationScreen> {
@@ -48,13 +49,11 @@ class _BeltelGroupLocationScreenState extends State<BeltelGroupLocationScreen> {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           "BELTEI Group Headquarters",
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
         ),
         centerTitle: true,

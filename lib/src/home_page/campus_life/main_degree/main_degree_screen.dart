@@ -70,13 +70,11 @@ class UniversityProgramsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+      backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           "BELTEI IU",
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
           letterSpacing: 1.1,
         ),
@@ -234,13 +232,11 @@ class CategoryDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           degree.title,
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.bold,
         ),
         centerTitle: true,
@@ -256,18 +252,6 @@ class CategoryDetailScreen extends StatelessWidget {
               fit: BoxFit.contain,
             ),
             const SizedBox(height: 24),
-            // TextWidget(
-            //   "Program: ${category.title}",
-            //   "No Programs Found",
-            //   fontSize: 20,
-            //   fontWeight: FontWeight.bold,
-            // ),
-            // const SizedBox(height: 8),
-            // TextWidget(
-            //   "Degree: ${degree.title}",
-            //   fontSize: 16,
-            //   color: Colors.grey[600],
-            // ),
           ],
         ),
       ),

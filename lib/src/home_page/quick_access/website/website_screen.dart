@@ -83,15 +83,13 @@ class _WebViewScreenState extends State<WebViewScreen> {
       child: Scaffold(
         backgroundColor: isDark ? AppColor.backgroundColor : Colors.white,
         appBar: AppBar(
-          flexibleSpace: Container(
-            decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-          ),
+      backgroundColor: AppColor.backgroundColor,
           toolbarHeight: 85,
           elevation: 0,
           centerTitle: true,
           leadingWidth: 40,
           leading: BackButton(
-            color: AppColor.lightGold,
+            color: AppColor.white,
             onPressed: () => Navigator.pop(context),
           ),
           title: _buildAppTitle(),
@@ -143,7 +141,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
             TextWidget(
               'សាកលវិទ្យាល័យ ប៊ែលធី អន្ដរជាតិ',
               fontSize: 15,
-              color: AppColor.lightGold,
+              color: AppColor.white,
               fontWeight: FontWeight.bold,
             ),
             const SizedBox(height: 1),
@@ -151,7 +149,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
               'BELTEI INTERNATIONAL UNIVERSITY',
               fontSize: 9,
               fontWeight: FontWeight.w900,
-              color: AppColor.lightGold.withValues(alpha: 0.9),
+              color: AppColor.white.withValues(alpha: 0.9),
               letterSpacing: 1.0,
             ),
             const SizedBox(height: 1),
@@ -159,7 +157,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
               '贝     尔     泰     国     际     大     学',
               fontSize: 10,
               fontWeight: FontWeight.bold,
-              color: AppColor.lightGold.withValues(alpha: 0.9),
+              color: AppColor.white.withValues(alpha: 0.9),
               letterSpacing: 1.5,
             ),
           ],

@@ -20,18 +20,14 @@ class AdmissionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
-        title: Text(
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
+        title: TextWidget(
           "ADMISSION".tr,
-          style: const TextStyle(
-            color: AppColor.lightGold,
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-            letterSpacing: 1.2,
-          ),
+          color: AppColor.white,
+          fontWeight: FontWeight.bold,
+          fontSize: 16,
+          letterSpacing: 1.2,
         ),
         centerTitle: true,
         elevation: 0,

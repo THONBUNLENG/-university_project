@@ -195,10 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
       toolbarHeight: 85,
       pinned: true,
       elevation: 0,
-      flexibleSpace: Container(
-        decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-      ),
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColor.backgroundColor,
       automaticallyImplyLeading: false,
       centerTitle: true,
       title: Row(
@@ -218,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
               TextWidget(
                 'សាកលវិទ្យាល័យ ប៊ែលធី អន្ដរជាតិ',
                 fontSize: 15,
-                color: AppColor.lightGold,
+                color: AppColor.white,
                 fontWeight: FontWeight.bold,
               ),
               const SizedBox(height: 1),
@@ -226,7 +223,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 'BELTEI INTERNATIONAL UNIVERSITY',
                 fontSize: 9,
                 fontWeight: FontWeight.w900,
-                color: AppColor.lightGold.withValues(alpha: 0.9),
+                color: AppColor.white.withValues(alpha: 0.9),
                 letterSpacing: 1.0,
               ),
               const SizedBox(height: 1),
@@ -234,7 +231,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 '贝     尔     泰     国     际     大     学',
                 fontSize: 10,
                 fontWeight: FontWeight.bold,
-                color: AppColor.lightGold.withValues(alpha: 0.9),
+                color: AppColor.white.withValues(alpha: 0.9),
                 letterSpacing: 1.5,
               ),
             ],
@@ -255,16 +252,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Icon(Icons.error_outline, color: Colors.red, size: 20),
               ),
             Expanded(
-              child: Text(
+              child: TextWidget(
                 title.tr,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                  color: hasError ? Colors.red : color,
-                  letterSpacing: 0.5,
-                ),
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+                color: hasError ? Colors.red : color,
+                letterSpacing: 0.5,
               ),
             ),
           ],
@@ -491,22 +486,18 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        TextWidget(
                           list[index].category.tr,
-                          style: const TextStyle(
-                            color: AppColor.primaryColor,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 10,
-                          ),
+                          color: AppColor.primaryColor,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 10,
                         ),
-                        Text(
+                        TextWidget(
                           list[index].title.tr,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: textColor,
-                          ),
+                          fontWeight: FontWeight.bold,
+                          color: textColor,
                         ),
                       ],
                     ),

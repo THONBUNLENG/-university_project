@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 mixin AppColor {
   static const Color secondaryColor = Color(0xFFDAA520);
-  static const Color backgroundColor = Color(0xFFF8F9FD);
+  static const Color backgroundColor = Color(0xFF2D8A90);
   static const Color darkMode = Colors.black;
   static const Color lightMode = Colors.white;
   static const Color lightChipTheme = Colors.grey;

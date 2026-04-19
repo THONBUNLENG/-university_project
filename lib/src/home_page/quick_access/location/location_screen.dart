@@ -25,13 +25,11 @@ class _LocationScreenState extends State<LocationScreen> {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(gradient: BrandGradient.luxury),
-        ),
-        leading: const BackButton(color: AppColor.lightGold),
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
         title: TextWidget(
           'Location',
-          color: AppColor.lightGold,
+          color: AppColor.white,
           fontWeight: FontWeight.w500,
           fontSize: 22,
         ),
