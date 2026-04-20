@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment_details.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment/payment.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment/payment_details.dart';
 
 void main() {
   runApp(const MyApp());

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/lecturer_profile_content.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/edit_drofile/edit_profile_screen.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/notification.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment_student.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment/payment_student.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/wallet/pin_entry_screen.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student_profile_content.dart';
 import 'package:school_app/widget_cus/text_widget.dart';
@@ -150,10 +151,10 @@ class ProfileScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
 
-                      _settingTile(icon: Icons.edit_rounded, label: "Edit Profile", color: roleColor, onTap: () {}),
+                      _settingTile(icon: Icons.edit_rounded, label: "Edit Profile", color: roleColor, onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context)=>EditProfileScreen()));
+                      }),
                       _settingTile(icon: Icons.lock_rounded, label: "Change Password", color: Colors.amber, onTap: () {}),
-                      _settingTile(icon: Icons.notifications_rounded, label: "Notifications", color: Colors.deepPurple, onTap: () {}),
-                      _settingTile(icon: Icons.language_rounded, label: "Language", color: Colors.teal, onTap: () {}),
 
                       const SizedBox(height: 20),
                       SizedBox(

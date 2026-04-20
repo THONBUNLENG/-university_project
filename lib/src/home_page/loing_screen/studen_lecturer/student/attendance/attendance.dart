@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'Attendance_report_screen.dart';
 
-// --- Data Models (រក្សាតាមទម្រង់ដើម) ---
+import 'attendance_report_screen.dart';
+
 class SessionRecord {
   final String name; final String checkIn; final String checkOut; final String status;
   const SessionRecord({required this.name, required this.checkIn, required this.checkOut, required this.status});
@@ -26,7 +26,7 @@ class AttendanceDetailScreen extends StatefulWidget {
 
 class _AttendanceDetailScreenState extends State<AttendanceDetailScreen> {
   final Color primaryColor = const Color(0xFF1E7A6E);
-  final Color scaffoldBg = const Color(0xFFF1F5F9); // ប្តូរពណ៌ផ្ទៃក្រោយឱ្យរាងខៀវស្រាលបន្តិច
+  final Color scaffoldBg = const Color(0xFFF1F5F9);
 
   final List<SubjectRecord> subjects = const [
     SubjectRecord(

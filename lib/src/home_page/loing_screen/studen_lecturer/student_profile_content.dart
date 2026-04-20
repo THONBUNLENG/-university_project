@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/attendance.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/lecturer/class_schedule.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/attendance/attendance.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/exam/exam_screen.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/leave/leave_screen.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/result/result_screen.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/survey/survey_screen.dart';
 import 'package:school_app/widget_cus/text_widget.dart';
 
 class StudentProfileContent extends StatelessWidget {
@@ -16,10 +21,10 @@ class StudentProfileContent extends StatelessWidget {
               Navigator.push(context, MaterialPageRoute(builder: (context)=>AttendanceDetailScreen()));
             }),
             _buildMenuCard(Icons.description_outlined, 'Leave',(){
-
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>LeaveScreen()));
             }),
             _buildMenuCard(Icons.calendar_month, 'Schedule',(){
-
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>ScheduleScreen()));
             }),
           ],
         ),
@@ -27,13 +32,13 @@ class StudentProfileContent extends StatelessWidget {
         Row(
           children: [
             _buildMenuCard(Icons.alarm, 'Exam',(){
-
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>ExamScreen()));
             }),
             _buildMenuCard(Icons.fact_check_outlined, 'Result',(){
-
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>ResultScreen()));
             }),
             _buildMenuCard(Icons.poll_outlined, 'Survey',(){
-
+              Navigator.push(context, MaterialPageRoute(builder: (context)=>SurveyScreen()));
             }),
           ],
         ),
