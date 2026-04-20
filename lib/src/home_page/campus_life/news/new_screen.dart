@@ -126,9 +126,9 @@ class _NewsScreenState extends State<NewsScreen> {
               child: SafeArea(
                 top: false,
                 child: TabBar(
-                  indicatorColor: AppColor.lightGold,
+                  indicatorColor: AppColor.white,
                   indicatorWeight: 4,
-                  labelColor: AppColor.lightGold,
+                  labelColor: AppColor.white,
                   unselectedLabelColor: Colors.white60,
                   labelStyle: const TextStyle(
                     fontWeight: FontWeight.bold,

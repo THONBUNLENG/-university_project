@@ -176,7 +176,7 @@ class _UniversityIdentityScreenState extends State<UniversityIdentityScreen>
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(gradient: BrandGradient.luxury),
+        decoration: const BoxDecoration(color: AppColor.white),
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -195,15 +195,15 @@ class _UniversityIdentityScreenState extends State<UniversityIdentityScreen>
               TextWidget(
                 'សាកលវិទ្យាល័យ ប៊ែលធី អន្ដរជាតិ',
                 fontSize: 20,
-                color: AppColor.lightGold,
+                color: AppColor.primaryColor,
                 fontWeight: FontWeight.bold,
               ),
               const SizedBox(height: 1),
               TextWidget(
                 'BELTEI INTERNATIONAL UNIVERSITY',
                 fontSize: 14,
-                fontWeight: FontWeight.w900,
-                color: AppColor.lightGold.withValues(alpha: 0.9),
+                fontWeight: FontWeight.bold,
+                color: AppColor.primaryColor.withValues(alpha: 0.9),
                 letterSpacing: 1.0,
               ),
               const SizedBox(height: 1),
@@ -211,7 +211,7 @@ class _UniversityIdentityScreenState extends State<UniversityIdentityScreen>
                 '贝     尔     泰     国     际     大     学',
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
-                color: AppColor.lightGold.withValues(alpha: 0.9),
+                color: AppColor.primaryColor.withValues(alpha: 0.9),
                 letterSpacing: 1.5,
               ),
               const SizedBox(height: 50),

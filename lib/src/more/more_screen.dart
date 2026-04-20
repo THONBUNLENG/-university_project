@@ -169,7 +169,7 @@ class _MenuScreenState extends State<MenuScreen> {
               _buildMenuTile(
                 Icons.info_outline_rounded,
                 'about_app',
-                AppColor.accentGold,
+                AppColor.backgroundColor,
                 textColor,
                 dividerColor,
                 () {},
@@ -178,7 +178,7 @@ class _MenuScreenState extends State<MenuScreen> {
               _buildMenuTile(
                 Icons.menu_book_rounded,
                 'how_to_use',
-                AppColor.accentGold,
+                AppColor.backgroundColor,
                 textColor,
                 dividerColor,
                 () {},
@@ -186,7 +186,7 @@ class _MenuScreenState extends State<MenuScreen> {
               _buildMenuTile(
                 Icons.verified_user_outlined,
                 'terms_conditions',
-                AppColor.accentGold,
+                AppColor.backgroundColor,
                 textColor,
                 dividerColor,
                 () {},
@@ -195,7 +195,7 @@ class _MenuScreenState extends State<MenuScreen> {
               _buildMenuTile(
                 Icons.translate_rounded,
                 'change_language',
-                AppColor.accentGold,
+                AppColor.backgroundColor,
                 textColor,
                 dividerColor,
                 () {
@@ -216,7 +216,7 @@ class _MenuScreenState extends State<MenuScreen> {
                     : Icons.notifications_off_rounded,
                 'notification',
                 _isNotificationOn,
-                AppColor.accentGold,
+                AppColor.backgroundColor,
                 textColor,
                 dividerColor,
                 (val) => setState(() => _isNotificationOn = val),
@@ -225,7 +225,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 isDark ? Icons.nightlight_round : Icons.wb_sunny_rounded,
                 'dark_mode',
                 isDark,
-                isDark ? Colors.orangeAccent : AppColor.accentGold,
+                isDark ? AppColor.backgroundColor : AppColor.backgroundColor,
                 textColor,
                 dividerColor,
                 (val) {
@@ -257,12 +257,12 @@ class _MenuScreenState extends State<MenuScreen> {
                   padding: const EdgeInsets.all(6),
 
                   decoration: BoxDecoration(
-                    color: AppColor.accentGold.withValues(alpha: 0.1),
+                    color: AppColor.backgroundColor.withValues(alpha: 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.share_rounded,
-                    color: AppColor.accentGold,
+                    color: AppColor.backgroundColor,
                     size: 18,
                   ),
                 ),
@@ -270,7 +270,7 @@ class _MenuScreenState extends State<MenuScreen> {
               _buildMenuTile(
                 Icons.qr_code_scanner_rounded,
                 'qr_code',
-                AppColor.accentGold,
+                AppColor.backgroundColor,
                 textColor,
                 dividerColor,
                 () => _showQRDialog(context),
@@ -414,8 +414,8 @@ class _MenuScreenState extends State<MenuScreen> {
           trailing: Switch.adaptive(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: AppColor.accentGold,
-            activeTrackColor: AppColor.accentGold.withValues(alpha: 0.3),
+            activeThumbColor: AppColor.backgroundColor,
+            activeTrackColor: AppColor.backgroundColor.withValues(alpha: 0.3),
           ),
         ),
         if (!isLast) Divider(height: 1, color: divColor, indent: 64),

@@ -123,9 +123,9 @@ class _BeltelCampusOneScreenState extends State<BeltelCampusOneScreen> {
           child: ElevatedButton.icon(
             onPressed: _launchDirections,
             icon: const Icon(Icons.directions_rounded, color: Colors.white),
-            label: const Text(
+            label:  TextWidget(
               "Directions",
-              style: TextStyle(color: Colors.white),
+              color: Colors.white,
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF0054A6),
@@ -156,10 +156,10 @@ class _BeltelCampusOneScreenState extends State<BeltelCampusOneScreen> {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          border: Border.all(color: AppColor.lightGold),
+          border: Border.all(color: AppColor.primaryColor),
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: AppColor.lightGold, size: 22),
+        child: Icon(icon, color: AppColor.primaryColor, size: 22),
       ),
     );
   }
@@ -203,7 +203,7 @@ class _BeltelCampusOneScreenState extends State<BeltelCampusOneScreen> {
   Widget _contactItem(IconData icon, String text) {
     return Row(
       children: [
-        Icon(icon, color: AppColor.lightGold, size: 20),
+        Icon(icon, color: AppColor.primaryColor, size: 20),
         const SizedBox(width: 15),
         TextWidget(text, fontSize: 15, fontWeight: FontWeight.w500),
       ],

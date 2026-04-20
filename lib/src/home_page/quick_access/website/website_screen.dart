@@ -173,14 +173,14 @@ class _WebViewScreenState extends State<WebViewScreen> {
     return IconButton(
       padding: EdgeInsets.zero,
       constraints: const BoxConstraints(minWidth: 35),
-      icon: Icon(icon, color: AppColor.lightGold, size: 19),
+      icon: Icon(icon, color: AppColor.primaryColor, size: 19),
       onPressed: onPressed,
     );
   }
 
   Widget _buildMoreMenu() {
     return PopupMenuButton<String>(
-      icon: const Icon(Icons.more_vert, color: AppColor.lightGold, size: 20),
+      icon: const Icon(Icons.more_vert, color: AppColor.primaryColor, size: 20),
       offset: const Offset(0, 50),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       onSelected: (value) async {

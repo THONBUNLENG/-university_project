@@ -73,7 +73,8 @@ class AdmissionScreen extends StatelessWidget {
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           iconColor: AppColor.accentGold,
-          collapsedIconColor: AppColor.black,
+          collapsedIconColor: isDark? Colors.white : AppColor.black,
+          textColor: isDark ? Colors.white : AppColor.black,
           tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
           title: TextWidget(
             "${data.id}. ${data.title}",

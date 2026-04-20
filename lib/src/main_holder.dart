@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:school_app/widget_cus/text_widget.dart';
 
 import '../constants/app_color.dart';
 import '../constants/string_extension.dart';
@@ -52,17 +52,12 @@ class _MainHolderState extends State<MainHolder> {
         ? const Color(0xFF0F1115)
         : const Color(0xFFFBFBFB);
     if (_loadingLoginStatus) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     return Scaffold(
       backgroundColor: scaffoldBgColor,
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _selectedIndex, children: _pages),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Container(
@@ -79,18 +74,18 @@ class _MainHolderState extends State<MainHolder> {
             if (_isLoggedIn) {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const ProfileScreen ()),
+                MaterialPageRoute(builder: (_) => const ProfileScreen()),
               );
             } else {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const LoginPage ()),
+                MaterialPageRoute(builder: (_) => const LoginPage()),
               ).then((_) => _checkLoginStatus());
             }
           },
           child: Icon(
             Icons.person_rounded,
-            color: _isLoggedIn ? AppColor.accentGold : subTextColor,
+            color: _isLoggedIn ? AppColor.backgroundColor : subTextColor,
             size: 30,
           ),
         ),
@@ -124,18 +119,13 @@ class _MainHolderState extends State<MainHolder> {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              color: isActive ? AppColor.accentGold : color,
-            ),
+            Icon(icon, color: isActive ? AppColor.backgroundColor : color),
             const SizedBox(height: 4),
-            Text(
+            TextWidget(
               label,
-              style: TextStyle(
-                color: isActive ? AppColor.accentGold : color,
-                fontSize: 10,
-                fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
-              ),
+              color: isActive ? AppColor.backgroundColor : color,
+              fontSize: 10,
+              fontWeight: isActive ? FontWeight.bold : FontWeight.w500,
             ),
           ],
         ),

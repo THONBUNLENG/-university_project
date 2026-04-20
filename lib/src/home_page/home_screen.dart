@@ -394,17 +394,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 6),
-              Text(
+              TextWidget(
                 label.tr,
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  color: textColor,
-                  fontWeight: FontWeight.w500,
-                  height: 1.2,
-                ),
+                fontSize: 11,
+                color: textColor,
+                fontWeight: FontWeight.w500,
               ),
             ],
           ),
@@ -436,6 +433,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: AnnouncementHorizontalCard(
                 title: (item['text'] ?? 'No Title').toString().tr,
                 isImportant: item['important'] ?? false,
+
                 imageUrl: item['image'] ?? '',
                 cardColor: cardColor,
                 textColor: textColor,
@@ -488,7 +486,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         TextWidget(
                           list[index].category.tr,
-                          color: AppColor.primaryColor,
+                          color: textColor,
                           fontWeight: FontWeight.bold,
                           fontSize: 10,
                         ),

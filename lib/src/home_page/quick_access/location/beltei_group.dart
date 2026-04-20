@@ -97,7 +97,7 @@ class _BeltelGroupLocationScreenState extends State<BeltelGroupLocationScreen> {
       child: GoogleMap(
         initialCameraPosition: const CameraPosition(
           target: _hqLocation,
-          zoom: 16, // Slightly zoomed in for city center
+          zoom: 16,
         ),
         markers: {
           Marker(
@@ -149,10 +149,10 @@ class _BeltelGroupLocationScreenState extends State<BeltelGroupLocationScreen> {
       child: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          border: Border.all(color: AppColor.lightGold),
+          border: Border.all(color: AppColor.primaryColor),
           shape: BoxShape.circle,
         ),
-        child: Icon(icon, color: AppColor.lightGold, size: 22),
+        child: Icon(icon, color: AppColor.primaryColor, size: 22),
       ),
     );
   }
@@ -196,9 +196,9 @@ class _BeltelGroupLocationScreenState extends State<BeltelGroupLocationScreen> {
   Widget _contactItem(IconData icon, String text) {
     return Row(
       children: [
-        Icon(icon, color: AppColor.lightGold, size: 20),
+        Icon(icon, color: AppColor.primaryColor, size: 20),
         const SizedBox(width: 15),
-        TextWidget(text, fontSize: 15, fontWeight: FontWeight.w500),
+        TextWidget(text, fontSize: 15, fontWeight: FontWeight.bold),
       ],
     );
   }
