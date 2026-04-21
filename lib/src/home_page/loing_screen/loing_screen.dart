@@ -119,7 +119,7 @@ class _LoginPageState extends State<LoginPage> {
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: Colors.blue, width: 2),
                               boxShadow: _selectedRole == 'student'
-                                  ? [BoxShadow(color: Colors.blue.withOpacity(0.4), blurRadius: 12, offset: const Offset(0, 6))]
+                                  ? [BoxShadow(color: Colors.blue.withValues(alpha: 0.4), blurRadius: 12, offset: const Offset(0, 6))]
                                   : [],
                             ),
                             child: Column(
@@ -155,7 +155,7 @@ class _LoginPageState extends State<LoginPage> {
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: Colors.green, width: 2),
                               boxShadow: _selectedRole == 'lecturer'
-                                  ? [BoxShadow(color: Colors.green.withOpacity(0.4), blurRadius: 12, offset: const Offset(0, 6))]
+                                  ? [BoxShadow(color: Colors.green.withValues(alpha: 0.4), blurRadius: 12, offset: const Offset(0, 6))]
                                   : [],
                             ),
                             child: Column(

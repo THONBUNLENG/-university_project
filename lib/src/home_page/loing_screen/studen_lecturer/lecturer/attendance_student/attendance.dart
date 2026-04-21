@@ -2,10 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:school_app/widget_cus/text_widget.dart';
 import 'attendance_save.dart';
 
-// ============================================================
-// DATA MODEL
-// ============================================================
-
 enum AttendanceStatus { present, absent, late, permission, none }
 
 class Student {

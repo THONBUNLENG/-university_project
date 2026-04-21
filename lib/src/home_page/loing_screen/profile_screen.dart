@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/lecturer/class_schedule.dart';
+import 'package:school_app/src/home_page/loing_screen/setting.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/lecturer_profile_content.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment_student.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment/payment_student.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/wallet/pin_entry_screen.dart';
 import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student_profile_content.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -27,18 +27,15 @@ class ProfileScreen extends StatelessWidget {
         if (!snapshot.hasData) {
           return const Scaffold(body: Center(child: CircularProgressIndicator()));
         }
-
         final userData = snapshot.data!;
         final String userRole = userData['role']!;
         final bool isStudent = userRole.toLowerCase() == 'student';
         final Color roleColor = isStudent ? Colors.blue : Colors.green;
-
         return Scaffold(
           backgroundColor: Colors.grey.shade100,
           body: SingleChildScrollView(
             child: Column(
               children: [
-                // --- Header ---
                 Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
@@ -77,6 +74,10 @@ class ProfileScreen extends StatelessWidget {
                                   "ឈ្មោះអ្នកប្រើប្រាស់",
                                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                                 ),
+                                const SizedBox(width: 85,),
+                                ButtonTheme(child: TextButton(onPressed: (){
+                                  Navigator.push(context, MaterialPageRoute(builder: (context)=>SettingScreen()));
+                                }, child:  Icon(Icons.settings,size: 30,)))
                               ],
                             ),
                           ),
@@ -84,7 +85,6 @@ class ProfileScreen extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
-                              // បង្ហាញតែពេលជា Student ប៉ុណ្ណោះ
                               if (isStudent) ...[
                                 _profile(
                                   icon: Icons.payment,
@@ -198,13 +198,13 @@ class ProfileScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.04), blurRadius: 6, offset: const Offset(0, 2))],
+        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 6, offset: const Offset(0, 2))],
       ),
       child: ListTile(
         onTap: onTap,
         leading: Container(
           padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(10)),
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10)),
           child: Icon(icon, color: color, size: 22),
         ),
         title: Text(label, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 15)),
@@ -214,7 +214,6 @@ class ProfileScreen extends StatelessWidget {
   }
   Widget _profile({IconData? icon, required String label,VoidCallback ? onTap,}) {
     if (icon == null) return const SizedBox.shrink();
-
     return GestureDetector(
       onTap: onTap,
       child: Container(

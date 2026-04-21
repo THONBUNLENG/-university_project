@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment.dart';
-import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment_details.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment/payment.dart';
+import 'package:school_app/src/home_page/loing_screen/studen_lecturer/student/payment/payment_details.dart';
 
 void main() {
   runApp(const MyApp());
@@ -328,7 +328,7 @@ class HistoryTabView extends StatelessWidget {
     return ListView.separated(
       padding: const EdgeInsets.all(16),
       itemCount: transactions.length,
-      separatorBuilder: (_, __) => const Divider(height: 24),
+      separatorBuilder: (_, _) => const Divider(height: 24),
       itemBuilder: (context, index) {
         final tx = transactions[index];
         return _HistoryCard(transaction: tx);

@@ -34,7 +34,7 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
         if (_entered.length == _pinLength) {
           String inputPin = _entered.join();
           if (inputPin == _correctPin) {
-            Future.delayed(const Duration(milliseconds: 300), () {
+            Future.delayed(Duration(milliseconds: 300), () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -79,7 +79,15 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
             errorBuilder: (_, _, _) =>
                 Container(color: const Color(0xFF1A2A3A)),
           ),
-          Container(color: Colors.black.withOpacity(0.6)),
+          Container(color: Colors.black.withValues(alpha: 0.6)),
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 10,
+            left: 10,
+            child: IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ),
           SafeArea(
             child: Column(
               children: [
@@ -177,7 +185,7 @@ class _KeyButton extends StatelessWidget {
         height: 75,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Colors.white.withOpacity(0.15),
+          color: Colors.white.withValues(alpha: 0.15),
           border: Border.all(color: Colors.white24),
         ),
         child: Center(

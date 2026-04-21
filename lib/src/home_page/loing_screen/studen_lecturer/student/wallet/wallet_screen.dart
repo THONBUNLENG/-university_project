@@ -93,7 +93,13 @@ class _WalletScreenState extends State<WalletScreen> {
             expandedHeight: 220,
             pinned: true,
             backgroundColor: const Color(0xFF2D8A90),
-            leading: const BackButton(color: Colors.white),
+            leading: BackButton(
+              color: Colors.white,
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
+              },
+            ),
             title: const Text(
               'Wallet',
               style: TextStyle(
@@ -246,7 +252,7 @@ class _WalletHeader extends StatelessWidget {
                         child: Image.network(
                           'https://i.pravatar.cc/100?img=47',
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const CircleAvatar(
+                          errorBuilder: (_, _, _) => const CircleAvatar(
                             backgroundColor: Color(0xFF4AABB5),
                             child: Icon(
                               Icons.person,
@@ -326,12 +332,12 @@ class _TopUpButton extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: const Color(0xFF2D9DA8).withOpacity(0.35),
+          color: const Color(0xFF2D9DA8).withValues(alpha: 0.35),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF2D9DA8).withOpacity(0.06),
+            color: const Color(0xFF2D9DA8).withValues(alpha: 0.06),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -393,7 +399,7 @@ class _TransactionTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.04),
+              color: Colors.black.withValues(alpha: 0.04),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -408,7 +414,7 @@ class _TransactionTile extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: const Color(0xFFE8F8F5),
                 border: Border.all(
-                  color: const Color(0xFF2D9DA8).withOpacity(0.3),
+                  color: const Color(0xFF2D9DA8).withValues(alpha: 0.3),
                   width: 1.5,
                 ),
               ),

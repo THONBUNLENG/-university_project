@@ -49,7 +49,7 @@ class ScienceSubject extends StatelessWidget {
       child: Row(
         children: [
           CircleAvatar(
-            backgroundColor: const Color(0xFF4A949C).withOpacity(0.2),
+            backgroundColor: const Color(0xFF4A949C).withValues(alpha: 0.2),
             child: const Icon(Icons.school, color: Colors.green),
           ),
           const SizedBox(width: 15),
@@ -73,7 +73,7 @@ class ScienceSubject extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(8),
           boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 4)),
+            BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 10, offset: const Offset(0, 4)),
           ],
         ),
         child: IntrinsicHeight(

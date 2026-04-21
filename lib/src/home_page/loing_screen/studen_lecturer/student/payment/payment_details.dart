@@ -57,7 +57,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
                             width: 52,
                             height: 52,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const Icon(
+                            errorBuilder: (_, _, _) => const Icon(
                               Icons.person,
                               size: 28,
                               color: Colors.grey,
@@ -352,7 +352,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
