@@ -3,14 +3,10 @@ import 'package:flutter/material.dart';
 class InvoiceDetailScreen extends StatelessWidget {
   final Map<String, dynamic> transactionData;
 
-  const InvoiceDetailScreen({
-    super.key,
-    required this.transactionData,
-  });
+  const InvoiceDetailScreen({super.key, required this.transactionData});
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Safe data
     String displayDate = transactionData['date']?.toString() ?? 'N/A';
     if (displayDate.contains('•')) {
       displayDate = displayDate.split('•')[0].trim();
@@ -19,8 +15,7 @@ class InvoiceDetailScreen extends StatelessWidget {
     String ref = transactionData['ref']?.toString() ?? 'N/A';
     String amount = transactionData['amount']?.toString() ?? '0.00';
 
-    Color statusColor =
-    transactionData['statusColor'] is Color
+    Color statusColor = transactionData['statusColor'] is Color
         ? transactionData['statusColor']
         : Colors.grey;
 
@@ -36,9 +31,10 @@ class InvoiceDetailScreen extends StatelessWidget {
         title: const Text(
           'វិក្កយបត្រ',
           style: TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold),
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
         ),
         centerTitle: true,
       ),
@@ -49,7 +45,6 @@ class InvoiceDetailScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  /// -------- CARD --------
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -59,44 +54,47 @@ class InvoiceDetailScreen extends StatelessWidget {
                           color: Colors.black.withValues(alpha: 0.05),
                           blurRadius: 10,
                           offset: const Offset(0, 5),
-                        )
+                        ),
                       ],
                     ),
                     child: Column(
                       children: [
-                        /// HEADER
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: const BoxDecoration(
                             color: Color(0xFF2D9DA8),
-                            borderRadius:
-                            BorderRadius.vertical(top: Radius.circular(15)),
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(15),
+                            ),
                           ),
                           child: Row(
                             children: [
                               const CircleAvatar(
                                 backgroundColor: Colors.white,
-                                child: Icon(Icons.school,
-                                    color: Color(0xFF2D9DA8)),
+                                child: Icon(
+                                  Icons.school,
+                                  color: Color(0xFF2D9DA8),
+                                ),
                               ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
-                                  crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: const [
                                     Text(
                                       'សាកលវិទ្យាល័យ ប៊ីយូធីអ្វើ',
                                       style: TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 13),
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 13,
+                                      ),
                                     ),
                                     Text(
                                       'BELTEI INTERNATIONAL UNIVERSITY',
                                       style: TextStyle(
-                                          color: Colors.white70,
-                                          fontSize: 10),
+                                        color: Colors.white70,
+                                        fontSize: 10,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -105,7 +103,6 @@ class InvoiceDetailScreen extends StatelessWidget {
                           ),
                         ),
 
-                        /// BODY
                         Padding(
                           padding: const EdgeInsets.all(20),
                           child: Column(
@@ -115,25 +112,26 @@ class InvoiceDetailScreen extends StatelessWidget {
 
                               const Divider(height: 30),
 
+                              _buildItemRow('តម្លៃសិក្សាសរុប', '700.00 USD'),
                               _buildItemRow(
-                                  'តម្លៃសិក្សាសរុប', '700.00 USD'),
-                              _buildItemRow(
-                                  'អាហារូបករណ៍ (20%)', '-140.00 USD',
-                                  isDiscount: true),
-                              _buildItemRow(
-                                  'ថ្លៃសេវាផ្សេងៗ', '93.00 USD'),
+                                'អាហារូបករណ៍ (20%)',
+                                '-140.00 USD',
+                                isDiscount: true,
+                              ),
+                              _buildItemRow('ថ្លៃសេវាផ្សេងៗ', '93.00 USD'),
 
                               const Divider(height: 30),
 
                               Row(
                                 mainAxisAlignment:
-                                MainAxisAlignment.spaceBetween,
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   const Text(
                                     'សរុបការទូទាត់',
                                     style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 16),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                    ),
                                   ),
                                   Text(
                                     amount,
@@ -166,26 +164,23 @@ class InvoiceDetailScreen extends StatelessWidget {
     );
   }
 
-  /// -------- HELPERS --------
-
   Widget _buildRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label,
-              style: const TextStyle(color: Colors.grey, fontSize: 13)),
-          Text(value,
-              style: const TextStyle(
-                  fontWeight: FontWeight.w600, fontSize: 13)),
+          Text(label, style: const TextStyle(color: Colors.grey, fontSize: 13)),
+          Text(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildItemRow(String label, String value,
-      {bool isDiscount = false}) {
+  Widget _buildItemRow(String label, String value, {bool isDiscount = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -197,8 +192,7 @@ class InvoiceDetailScreen extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               color: isDiscount ? Colors.red : Colors.black,
-              fontWeight:
-              isDiscount ? FontWeight.bold : FontWeight.w500,
+              fontWeight: isDiscount ? FontWeight.bold : FontWeight.w500,
             ),
           ),
         ],
@@ -217,11 +211,9 @@ class InvoiceDetailScreen extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const Text('ស្ថានភាពការទូទាត់',
-              style: TextStyle(fontSize: 13)),
+          const Text('ស្ថានភាពការទូទាត់', style: TextStyle(fontSize: 13)),
           Container(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: statusColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
@@ -229,9 +221,10 @@ class InvoiceDetailScreen extends StatelessWidget {
             child: Text(
               statusLabel,
               style: TextStyle(
-                  color: statusColor,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12),
+                color: statusColor,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
             ),
           ),
         ],
@@ -246,10 +239,10 @@ class InvoiceDetailScreen extends StatelessWidget {
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: 5,
-              offset: const Offset(0, -2)
-          )
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 5,
+            offset: const Offset(0, -2),
+          ),
         ],
       ),
       child: Row(
@@ -259,8 +252,10 @@ class InvoiceDetailScreen extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.share, color: Color(0xFF2D9DA8)),
-              label: const Text('ចែករំលែក',
-                  style: TextStyle(color: Color(0xFF2D9DA8))),
+              label: const Text(
+                'ចែករំលែក',
+                style: TextStyle(color: Color(0xFF2D9DA8)),
+              ),
             ),
           ),
           const SizedBox(width: 15),

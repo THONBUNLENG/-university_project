@@ -30,13 +30,11 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
     } else {
       if (_entered.length < _pinLength) {
         setState(() => _entered.add(key));
-
         if (_entered.length == _pinLength) {
           String inputPin = _entered.join();
           if (inputPin == _correctPin) {
             Future.delayed(Duration(milliseconds: 300), () {
-              Navigator.push(
-                context,
+              Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) => const WalletScreen(
                     transactionData: {
@@ -106,7 +104,7 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
                   style: TextStyle(color: Colors.white70, fontSize: 14),
                 ),
                 const SizedBox(height: 40),
-                // PIN Dots
+                
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(_pinLength, (i) {

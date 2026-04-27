@@ -28,9 +28,9 @@ class _LoginPageState extends State<LoginPage> {
     }
 
     if (_idController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter your ID!')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please enter your ID!')));
       return;
     }
 
@@ -55,10 +55,9 @@ class _LoginPageState extends State<LoginPage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // --- Header ---
             Container(
               height: 280,
-              width: double. infinity,
+              width: double.infinity,
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   colors: [Color(0xFF1565C0), Color(0xFF42A5F5)],
@@ -73,7 +72,11 @@ class _LoginPageState extends State<LoginPage> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset('assets/images/logo.png', height: 100, width: 100),
+                  Image.asset(
+                    'assets/images/logo.png',
+                    height: 100,
+                    width: 100,
+                  ),
                   TextWidget(
                     "School App",
                     style: const TextStyle(
@@ -98,7 +101,10 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 8),
                   TextWidget(
                     "Login",
-                    style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   TextWidget(
                     "Please choose your role to login.",
@@ -107,67 +113,100 @@ class _LoginPageState extends State<LoginPage> {
                   const SizedBox(height: 24),
                   Row(
                     children: [
-                      // Student
                       Expanded(
                         child: GestureDetector(
-                          onTap: () => setState(() => _selectedRole = 'student'),
+                          onTap: () =>
+                              setState(() => _selectedRole = 'student'),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 300),
                             padding: const EdgeInsets.symmetric(vertical: 20),
                             decoration: BoxDecoration(
-                              color: _selectedRole == 'student' ? Colors.blue : Colors.white,
+                              color: _selectedRole == 'student'
+                                  ? Colors.blue
+                                  : Colors.white,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: Colors.blue, width: 2),
                               boxShadow: _selectedRole == 'student'
-                                  ? [BoxShadow(color: Colors.blue.withValues(alpha: 0.4), blurRadius: 12, offset: const Offset(0, 6))]
+                                  ? [
+                                      BoxShadow(
+                                        color: Colors.blue.withValues(
+                                          alpha: 0.4,
+                                        ),
+                                        blurRadius: 12,
+                                        offset: const Offset(0, 6),
+                                      ),
+                                    ]
                                   : [],
                             ),
                             child: Column(
                               children: [
-                                Icon(Icons.face, size: 40,
-                                    color: _selectedRole == 'student' ? Colors.white : Colors.blue),
+                                Icon(
+                                  Icons.face,
+                                  size: 40,
+                                  color: _selectedRole == 'student'
+                                      ? Colors.white
+                                      : Colors.blue,
+                                ),
                                 const SizedBox(height: 8),
                                 Text(
                                   "I'm a Student",
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: _selectedRole == 'student' ? Colors.white : Colors.blue,
+                                    color: _selectedRole == 'student'
+                                        ? Colors.white
+                                        : Colors.blue,
                                   ),
                                 ),
                               ],
                             ),
                           ),
-
                         ),
                       ),
 
                       const SizedBox(width: 16),
 
-                      // Lecturer
                       Expanded(
                         child: GestureDetector(
-                          onTap: () => setState(() => _selectedRole = 'lecturer'),
+                          onTap: () =>
+                              setState(() => _selectedRole = 'lecturer'),
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 300),
                             padding: const EdgeInsets.symmetric(vertical: 20),
                             decoration: BoxDecoration(
-                              color: _selectedRole == 'lecturer' ? Colors.green : Colors.white,
+                              color: _selectedRole == 'lecturer'
+                                  ? Colors.green
+                                  : Colors.white,
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(color: Colors.green, width: 2),
                               boxShadow: _selectedRole == 'lecturer'
-                                  ? [BoxShadow(color: Colors.green.withValues(alpha: 0.4), blurRadius: 12, offset: const Offset(0, 6))]
+                                  ? [
+                                      BoxShadow(
+                                        color: Colors.green.withValues(
+                                          alpha: 0.4,
+                                        ),
+                                        blurRadius: 12,
+                                        offset: const Offset(0, 6),
+                                      ),
+                                    ]
                                   : [],
                             ),
                             child: Column(
                               children: [
-                                Icon(Icons.assignment_ind, size: 40,
-                                    color: _selectedRole == 'lecturer' ? Colors.white : Colors.green),
+                                Icon(
+                                  Icons.assignment_ind,
+                                  size: 40,
+                                  color: _selectedRole == 'lecturer'
+                                      ? Colors.white
+                                      : Colors.green,
+                                ),
                                 const SizedBox(height: 8),
                                 Text(
                                   "I'm a Lecturer",
                                   style: TextStyle(
                                     fontWeight: FontWeight.bold,
-                                    color: _selectedRole == 'lecturer' ? Colors.white : Colors.green,
+                                    color: _selectedRole == 'lecturer'
+                                        ? Colors.white
+                                        : Colors.green,
                                   ),
                                 ),
                               ],
@@ -180,12 +219,15 @@ class _LoginPageState extends State<LoginPage> {
 
                   const SizedBox(height: 28),
 
-                  // --- ID Field ---
                   TextField(
                     controller: _idController,
                     decoration: InputDecoration(
-                      labelText: _selectedRole == 'lecturer' ? "Lecturer ID *" : "Student ID *",
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      labelText: _selectedRole == 'lecturer'
+                          ? "Lecturer ID *"
+                          : "Student ID *",
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       prefixIcon: const Icon(Icons.person),
                       filled: true,
                       fillColor: Colors.grey[100],
@@ -194,17 +236,22 @@ class _LoginPageState extends State<LoginPage> {
 
                   const SizedBox(height: 16),
 
-                  // --- Password Field ---
                   TextField(
                     controller: _passwordController,
                     obscureText: _isObscure,
                     decoration: InputDecoration(
                       labelText: "Password",
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                       prefixIcon: const Icon(Icons.lock),
                       suffixIcon: IconButton(
-                        icon: Icon(_isObscure ? Icons.visibility_off : Icons.visibility, color: Colors.grey),
-                        onPressed: () => setState(() => _isObscure = !_isObscure),
+                        icon: Icon(
+                          _isObscure ? Icons.visibility_off : Icons.visibility,
+                          color: Colors.grey,
+                        ),
+                        onPressed: () =>
+                            setState(() => _isObscure = !_isObscure),
                       ),
                       filled: true,
                       fillColor: Colors.grey[100],
@@ -213,23 +260,30 @@ class _LoginPageState extends State<LoginPage> {
 
                   const SizedBox(height: 28),
 
-                  // --- Login Button ---
                   SizedBox(
                     width: double.infinity,
                     height: 55,
                     child: ElevatedButton(
                       onPressed: _isLoading ? null : _login,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _selectedRole == 'lecturer' ? Colors.green : Colors.blue,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        backgroundColor: _selectedRole == 'lecturer'
+                            ? Colors.green
+                            : Colors.blue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                         elevation: 4,
                       ),
                       child: _isLoading
                           ? const CircularProgressIndicator(color: Colors.white)
                           : const Text(
-                        "LOGIN",
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
-                      ),
+                              "LOGIN",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
                     ),
                   ),
                 ],

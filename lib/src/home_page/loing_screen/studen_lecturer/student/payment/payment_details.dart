@@ -43,7 +43,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                // ── Student Info Card ──
+                
                 _buildCard(
                   child: Row(
                     children: [
@@ -90,7 +90,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
 
                 const SizedBox(height: 12),
 
-                // ── Course Info Card ──
+                
                 _buildCard(
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +155,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
 
                 const SizedBox(height: 12),
 
-                // ── Payment Summary Card ──
+                
                 _buildCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,7 +197,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
 
                 const SizedBox(height: 12),
 
-                // ── Payment Method ──
+                
                 const Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -220,7 +220,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                       child: Row(
                         children: [
-                          // ABA Logo
+                          
                           Container(
                             width: 46,
                             height: 46,
@@ -289,7 +289,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
                               ],
                             ),
                           ),
-                          // Checkmark
+                          
                           Container(
                             width: 24,
                             height: 24,
@@ -314,7 +314,7 @@ class _PaymentDetailScreenState extends State<PaymentDetailScreen> {
             ),
           ),
 
-          // ── Bottom Pay Button ──
+          
           Container(
             width: double.infinity,
             color: const Color(0xFF2D9DA8),

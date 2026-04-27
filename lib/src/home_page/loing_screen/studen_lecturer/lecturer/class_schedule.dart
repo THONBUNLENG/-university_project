@@ -20,14 +20,15 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           icon: const Icon(Icons.arrow_back_ios, color: Colors.white),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text('Class Schedule',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: const Text(
+          'Class Schedule',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.green,
         centerTitle: true,
       ),
       body: Column(
         children: [
-          // ផ្នែក Calendar Strip
           Container(
             color: Colors.white,
             padding: const EdgeInsets.only(bottom: 10),
@@ -42,20 +43,60 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                 const SizedBox(height: 20),
 
                 _buildSectionHeader('Civil Engineering'),
-                _buildScheduleCard('08:00 AM', '09:30 AM', 'Structural Analysis', 'Room 401, 402 • Morning'),
-                _buildScheduleCard('09:45 AM', '11:15 AM', 'Structural Analysis', 'Room 401, 402 • Morning'),
+                _buildScheduleCard(
+                  '08:00 AM',
+                  '09:30 AM',
+                  'Structural Analysis',
+                  'Room 401, 402 • Morning',
+                ),
+                _buildScheduleCard(
+                  '09:45 AM',
+                  '11:15 AM',
+                  'Structural Analysis',
+                  'Room 401, 402 • Morning',
+                ),
 
                 const SizedBox(height: 20),
                 _buildSectionHeader('Accounting'),
-                _buildScheduleCard('02:00 PM', '03:30 PM', 'Financial Accounting', 'Room 501 • Afternoon'),
-                _buildScheduleCard('03:45 PM', '05:15 PM', 'Financial Accounting', 'Room 501 • Afternoon'),
+                _buildScheduleCard(
+                  '02:00 PM',
+                  '03:30 PM',
+                  'Financial Accounting',
+                  'Room 501 • Afternoon',
+                ),
+                _buildScheduleCard(
+                  '03:45 PM',
+                  '05:15 PM',
+                  'Financial Accounting',
+                  'Room 501 • Afternoon',
+                ),
 
-                const SizedBox(height: 20,),
+                const SizedBox(height: 20),
                 _buildSectionHeader('Weekend'),
-                _buildScheduleCard('08:00 AM', '09:30 PM', 'Mobile App', 'Room 501 • Morning'),
-                _buildScheduleCard('09:45 AM', '011:30 AM', 'Mobile App', 'Room 501 • Morning'),
-                _buildScheduleCard('01:30 PM', '03:30 PM', 'Mobile App', 'Room 501 • Afternoon'),
-                _buildScheduleCard('03:45 PM', '05:15 PM', 'Mobile App', 'Room 501 • Afternoon'),
+                _buildScheduleCard(
+                  '08:00 AM',
+                  '09:30 PM',
+                  'Mobile App',
+                  'Room 501 • Morning',
+                ),
+                _buildScheduleCard(
+                  '09:45 AM',
+                  '011:30 AM',
+                  'Mobile App',
+                  'Room 501 • Morning',
+                ),
+                _buildScheduleCard(
+                  '01:30 PM',
+                  '03:30 PM',
+                  'Mobile App',
+                  'Room 501 • Afternoon',
+                ),
+                _buildScheduleCard(
+                  '03:45 PM',
+                  '05:15 PM',
+                  'Mobile App',
+                  'Room 501 • Afternoon',
+                ),
               ],
             ),
           ),
@@ -83,12 +124,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   Widget _dateItem(String day, String date, bool isSelected) {
-    bool active = selectedDate == date; // ឆែកមើលថាតើថ្ងៃហ្នឹងត្រូវបានជ្រើសរើសឬអត់
+    bool active = selectedDate == date;
 
     return GestureDetector(
       onTap: () {
         setState(() {
-          selectedDate = date; // ផ្លាស់ប្តូរថ្ងៃពេលចុច
+          selectedDate = date;
         });
       },
       child: AnimatedContainer(
@@ -98,13 +139,28 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
         decoration: BoxDecoration(
           color: active ? Colors.green : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
-          boxShadow: active ? [BoxShadow(color: Colors.black12, blurRadius: 4)] : [],
+          boxShadow: active
+              ? [BoxShadow(color: Colors.black12, blurRadius: 4)]
+              : [],
         ),
         child: Column(
           children: [
-            Text(day, style: TextStyle(color: active ? Colors.white70 : Colors.green, fontSize: 12)),
+            Text(
+              day,
+              style: TextStyle(
+                color: active ? Colors.white70 : Colors.green,
+                fontSize: 12,
+              ),
+            ),
             const SizedBox(height: 5),
-            Text(date, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: active ? Colors.white : Colors.black)),
+            Text(
+              date,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: active ? Colors.white : Colors.black,
+              ),
+            ),
           ],
         ),
       ),
@@ -113,9 +169,7 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
 
   Widget _buildShiftDropdown() {
     return InkWell(
-      onTap: () {
-        // ដាក់សកម្មភាពពេលចុចជ្រើសរើសវេន (ឧទាហរណ៍បង្ហាញ Dialog)
-      },
+      onTap: () {},
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.all(12),
@@ -128,7 +182,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
           children: [
             const Icon(Icons.access_time_filled, color: Colors.green),
             const SizedBox(width: 12),
-            const Expanded(child: Text('Choose Shift', style: TextStyle(fontWeight: FontWeight.w500))),
+            const Expanded(
+              child: Text(
+                'Choose Shift',
+                style: TextStyle(fontWeight: FontWeight.w500),
+              ),
+            ),
             const Icon(Icons.keyboard_arrow_down, color: Colors.green),
           ],
         ),
@@ -139,63 +198,106 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   Widget _buildSectionHeader(String title) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12, left: 4),
-      child: Text(title.toUpperCase(),
-          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.grey, fontSize: 13, letterSpacing: 0.8)),
+      child: Text(
+        title.toUpperCase(),
+        style: const TextStyle(
+          fontWeight: FontWeight.bold,
+          color: Colors.grey,
+          fontSize: 13,
+          letterSpacing: 0.8,
+        ),
+      ),
     );
   }
 
-  Widget _buildScheduleCard(String start, String end, String subject, String info) {
+  Widget _buildScheduleCard(
+    String start,
+    String end,
+    String subject,
+    String info,
+  ) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(15),
         boxShadow: [
-          BoxShadow(color: Colors.black.withValues(alpha: 0.03), blurRadius: 10, offset: const Offset(0, 4)),
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
         ],
       ),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(15),
-          onTap: () {
-            // សកម្មភាពពេលចុចលើកាតនីមួយៗ
-          },
+          onTap: () {},
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
-                // ផ្នែកម៉ោង
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(start, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.black, fontSize: 14)),
+                    Text(
+                      start,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                        fontSize: 14,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text(end, style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                    Text(
+                      end,
+                      style: const TextStyle(color: Colors.grey, fontSize: 12),
+                    ),
                   ],
                 ),
                 const SizedBox(width: 15),
-                // បន្ទាត់ខណ្ឌកណ្តាល
+
                 Container(height: 40, width: 1, color: Colors.green),
                 const SizedBox(width: 15),
-                // ព័ត៌មានមុខវិជ្ជា
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(subject, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                      Text(
+                        subject,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 15,
+                        ),
+                      ),
                       const SizedBox(height: 4),
                       Row(
                         children: [
-                          const Icon(Icons.location_on, size: 14, color: Colors.green),
+                          const Icon(
+                            Icons.location_on,
+                            size: 14,
+                            color: Colors.green,
+                          ),
                           const SizedBox(width: 4),
-                          Text(info, style: const TextStyle(color: Colors.green, fontSize: 12)),
+                          Text(
+                            info,
+                            style: const TextStyle(
+                              color: Colors.green,
+                              fontSize: 12,
+                            ),
+                          ),
                         ],
                       ),
                     ],
                   ),
                 ),
-                const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.green),
+                const Icon(
+                  Icons.arrow_forward_ios,
+                  size: 14,
+                  color: Colors.green,
+                ),
               ],
             ),
           ),

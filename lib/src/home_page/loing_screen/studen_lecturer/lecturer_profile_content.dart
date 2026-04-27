@@ -7,7 +7,7 @@ class LecturerProfileContent extends StatelessWidget {
   final Color roleColor;
   const LecturerProfileContent({super.key, required this.roleColor});
 
-  // --- ១. Function សម្រាប់បង្ហាញ Change Password (Modal Bottom Sheet) ---
+  
   void _showChangePasswordModal(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -67,7 +67,7 @@ class LecturerProfileContent extends StatelessWidget {
     );
   }
 
-  // Widget ជំនួយសម្រាប់ប្រអប់បញ្ចូលលេខកូដ
+  
   Widget _buildTextField(String label) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -92,12 +92,12 @@ class LecturerProfileContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // --- ២. កាតបង្ហាញថ្នាក់បង្រៀនបច្ចុប្បន្ន ---
+        
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: roleColor, // ប្រើពណ៌ដែលបោះមក (បៃតង)
+            color: roleColor, 
             borderRadius: BorderRadius.circular(20),
           ),
           child: Column(
@@ -149,7 +149,7 @@ class LecturerProfileContent extends StatelessWidget {
 
         const SizedBox(height: 15),
 
-        // --- ៣. ប៊ូតុង Menu ទាំង ៣ ---
+        
         Row(
           children: [
             _buildMenuCard(
@@ -165,7 +165,7 @@ class LecturerProfileContent extends StatelessWidget {
             _buildMenuCard(
               Icons.security_outlined,
               'Security\nSettings',
-                  () => _showChangePasswordModal(context), // បើកផ្ទាំង Change Password
+                  () => _showChangePasswordModal(context), 
             ),
           ],
         ),

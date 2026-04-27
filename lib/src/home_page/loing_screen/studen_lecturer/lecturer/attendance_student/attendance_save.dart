@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'attendance.dart';
 
-// ============================================================
-// SCREEN 2 — Take Attendance (Edit Mode)
-// ============================================================
+
+
+
 
 class TakeAttendanceScreen extends StatefulWidget {
   final List<Student> section1;
@@ -41,9 +41,9 @@ class _TakeAttendanceScreenState extends State<TakeAttendanceScreen> {
       barrierDismissible: false,
       builder: (_) => SaveConfirmDialog(
         onConfirm: () {
-          Navigator.pop(context); // close dialog
-          Navigator.pop(context); // back to screen 1
-          // TODO: Call your API here to save attendance
+          Navigator.pop(context); 
+          Navigator.pop(context); 
+          
         },
         onCancel: () => Navigator.pop(context),
       ),
@@ -164,9 +164,9 @@ class _TakeAttendanceScreenState extends State<TakeAttendanceScreen> {
   }
 }
 
-// ============================================================
-// SCREEN 3 — Save Confirmation Dialog
-// ============================================================
+
+
+
 
 class SaveConfirmDialog extends StatelessWidget {
   final VoidCallback onConfirm;
@@ -240,9 +240,9 @@ class SaveConfirmDialog extends StatelessWidget {
   }
 }
 
-// ============================================================
-// SHARED WIDGETS (local to this file)
-// ============================================================
+
+
+
 
 class _StatCard extends StatelessWidget {
   final String label;

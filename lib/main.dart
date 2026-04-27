@@ -92,6 +92,7 @@ class _MyAppState extends State<MyApp> {
           themeMode: currentMode,
 
           home: const SplashScreen(),
+          // home: const HomeScreen01(),
         );
       },
     );

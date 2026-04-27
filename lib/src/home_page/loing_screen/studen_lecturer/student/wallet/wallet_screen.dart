@@ -88,7 +88,7 @@ class _WalletScreenState extends State<WalletScreen> {
       backgroundColor: const Color(0xFFF4F6F9),
       body: CustomScrollView(
         slivers: [
-          // Header
+          
           SliverAppBar(
             expandedHeight: 220,
             pinned: true,
@@ -112,7 +112,7 @@ class _WalletScreenState extends State<WalletScreen> {
             flexibleSpace: FlexibleSpaceBar(background: _WalletHeader()),
           ),
 
-          // Top Up Button
+          
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -120,7 +120,7 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
           ),
 
-          // Transactions Header
+          
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -149,7 +149,7 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
           ),
 
-          // Date label
+          
           const SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.fromLTRB(16, 6, 16, 6),
@@ -164,7 +164,7 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
           ),
 
-          // Transaction List
+          
           SliverList(
             delegate: SliverChildBuilderDelegate((context, index) {
               final tx = _allTransactions[index];
@@ -188,9 +188,9 @@ class _WalletScreenState extends State<WalletScreen> {
   }
 }
 
-// ─────────────────────────────────────────────
-// Wallet Header
-// ─────────────────────────────────────────────
+
+
+
 class _WalletHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -320,9 +320,9 @@ class _WalletHeader extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Top Up Button
-// ─────────────────────────────────────────────
+
+
+
 class _TopUpButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -379,9 +379,9 @@ class _TopUpButton extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Transaction Tile
-// ─────────────────────────────────────────────
+
+
+
 class _TransactionTile extends StatelessWidget {
   final TransactionItem item;
   final VoidCallback onTap;
@@ -468,9 +468,9 @@ class _TransactionTile extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Transaction Detail Bottom Sheet
-// ─────────────────────────────────────────────
+
+
+
 class _TransactionDetailSheet extends StatelessWidget {
   final TransactionItem transaction;
 
@@ -489,7 +489,7 @@ class _TransactionDetailSheet extends StatelessWidget {
         ),
         child: Column(
           children: [
-            // Handle
+            
             Container(
               margin: const EdgeInsets.only(top: 10, bottom: 4),
               width: 40,
@@ -665,9 +665,9 @@ class _DashedDivider extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Filter Bottom Sheet
-// ─────────────────────────────────────────────
+
+
+
 class _FilterSheet extends StatefulWidget {
   final String selected;
   final ValueChanged<String> onApply;
@@ -706,7 +706,7 @@ class _FilterSheetState extends State<_FilterSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Handle
+          
           Center(
             child: Container(
               width: 40,
@@ -805,7 +805,7 @@ class _FilterSheetState extends State<_FilterSheet> {
           const _DashedDivider(),
           const SizedBox(height: 16),
 
-          // Buttons
+          
           Row(
             children: [
               Expanded(

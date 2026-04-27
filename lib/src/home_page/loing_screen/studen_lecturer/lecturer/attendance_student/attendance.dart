@@ -12,9 +12,9 @@ class Student {
   Student({required this.id, required this.name, this.status = AttendanceStatus.none});
 }
 
-// ============================================================
-// SCREEN 1 — Attendance List (View Mode)
-// ============================================================
+
+
+
 
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key});
@@ -188,9 +188,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   }
 }
 
-// ============================================================
-// SHARED WIDGETS (used by both files)
-// ============================================================
+
+
+
 
 class _StatCard extends StatelessWidget {
   final String label;

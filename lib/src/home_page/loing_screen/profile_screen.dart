@@ -25,7 +25,9 @@ class ProfileScreen extends StatelessWidget {
       future: _getUserData(),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
         }
         final userData = snapshot.data!;
         final String userRole = userData['role']!;
@@ -64,7 +66,9 @@ class ProfileScreen extends StatelessWidget {
                                   radius: 30,
                                   backgroundColor: Colors.white,
                                   child: Icon(
-                                    isStudent ? Icons.person : Icons.assignment_ind,
+                                    isStudent
+                                        ? Icons.person
+                                        : Icons.assignment_ind,
                                     size: 30,
                                     color: roleColor,
                                   ),
@@ -72,12 +76,25 @@ class ProfileScreen extends StatelessWidget {
                                 const SizedBox(width: 15),
                                 const Text(
                                   "ឈ្មោះអ្នកប្រើប្រាស់",
-                                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
-                                const SizedBox(width: 85,),
-                                ButtonTheme(child: TextButton(onPressed: (){
-                                  Navigator.push(context, MaterialPageRoute(builder: (context)=>SettingScreen()));
-                                }, child:  Icon(Icons.settings,size: 30,)))
+                                const SizedBox(width: 85),
+                                ButtonTheme(
+                                  child: TextButton(
+                                    onPressed: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) => SettingScreen(),
+                                        ),
+                                      );
+                                    },
+                                    child: Icon(Icons.settings, size: 30),
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -88,22 +105,34 @@ class ProfileScreen extends StatelessWidget {
                               if (isStudent) ...[
                                 _profile(
                                   icon: Icons.payment,
-                                  onTap: (){
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => const PaymentScreen()));
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const PaymentScreen(),
+                                      ),
+                                    );
                                   },
                                   label: 'Payment ID',
                                 ),
                                 _profile(
                                   icon: Icons.account_balance_wallet,
-                                  onTap: (){
-                                    Navigator.push(context, MaterialPageRoute(builder: (context) => const PinEntryScreen()));
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            const PinEntryScreen(),
+                                      ),
+                                    );
                                   },
                                   label: 'Wallet ID',
                                 ),
                               ],
                             ],
                           ),
-                          SizedBox(height: 15,)
+                          SizedBox(height: 15),
                         ],
                       ),
                     ),
@@ -116,27 +145,13 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
                       if (isStudent)
-                         StudentProfileContent(roleColor: roleColor)
+                        StudentProfileContent(roleColor: roleColor)
                       else
-                         LecturerProfileContent(roleColor: roleColor),
+                        LecturerProfileContent(roleColor: roleColor),
 
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 250),
 
-                      const SizedBox(height: 12),
-                      const Text(
-                        "Settings",
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 12),
-
-                      _settingTile(icon: Icons.edit_rounded, label: "Edit Profile", color: roleColor, onTap: () {}),
-                      _settingTile(icon: Icons.lock_rounded, label: "Change Password", color: Colors.amber, onTap: () {}),
-                      _settingTile(icon: Icons.notifications_rounded, label: "Notifications", color: Colors.deepPurple, onTap: () {}),
-                      _settingTile(icon: Icons.language_rounded, label: "Language", color: Colors.teal, onTap: () {}),
-
-                      const SizedBox(height: 20),
 
                       SizedBox(
                         width: double.infinity,
@@ -146,11 +161,17 @@ class ProfileScreen extends StatelessWidget {
                           icon: const Icon(Icons.logout, color: Colors.white),
                           label: const Text(
                             "Logout",
-                            style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.red,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                           ),
                         ),
                       ),
@@ -165,6 +186,7 @@ class ProfileScreen extends StatelessWidget {
       },
     );
   }
+
   void _showLogoutDialog(BuildContext context) {
     showDialog(
       context: context,
@@ -192,34 +214,19 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  Widget _settingTile({required IconData icon, required String label, required Color color, required VoidCallback onTap}) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.04), blurRadius: 6, offset: const Offset(0, 2))],
-      ),
-      child: ListTile(
-        onTap: onTap,
-        leading: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10)),
-          child: Icon(icon, color: color, size: 22),
-        ),
-        title: Text(label, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 15)),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Colors.grey),
-      ),
-    );
-  }
-  Widget _profile({IconData? icon, required String label,VoidCallback ? onTap,}) {
+  Widget _profile({
+    IconData? icon,
+    required String label,
+    VoidCallback? onTap,
+  }) {
     if (icon == null) return const SizedBox.shrink();
     return GestureDetector(
       onTap: onTap,
       child: Container(
         width: 150,
         height: 60,
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8), // ថែម padding ឆ្វេងស្តាំឱ្យសមសួន
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
+        // ថែម padding ឆ្វេងស្តាំឱ្យសមសួន
         decoration: BoxDecoration(
           color: Colors.white24,
           borderRadius: BorderRadius.circular(12),
@@ -227,11 +234,7 @@ class ProfileScreen extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min, // ឱ្យ Container រួមតូចតាមទំហំអក្សរ
           children: [
-            Icon(
-              icon,
-              color: Colors.white,
-              size: 20,
-            ),
+            Icon(icon, color: Colors.white, size: 20),
             const SizedBox(width: 8),
             Text(
               label,

@@ -67,7 +67,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
 
                   const SizedBox(height: 20),
 
-                  // ── Instruction ──
+                  
                   const Text(
                     'Please click on the amount below to add to your Wallet account for students.',
                     style: TextStyle(fontSize: 14, color: Color(0xFF444444), height: 1.5),
@@ -75,7 +75,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
 
                   const SizedBox(height: 16),
 
-                  // ── Amount Grid ──
+                  
                   _AmountGrid(
                     amounts: _amounts,
                     selected: _selectedAmount,
@@ -84,7 +84,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
 
                   const SizedBox(height: 24),
 
-                  // ── Payment Method Label ──
+                  
                   const Text(
                     'Payment Method',
                     style: TextStyle(
@@ -95,7 +95,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  // ── ABA KHQR Card ──
+                  
                   _PaymentMethodCard(),
 
                   const SizedBox(height: 24),
@@ -104,7 +104,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
             ),
           ),
 
-          // ── Top Up Button ──
+          
           Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
@@ -137,9 +137,9 @@ class _TopUpScreenState extends State<TopUpScreen> {
   }
 }
 
-// ─────────────────────────────────────────────
-// Balance Card
-// ─────────────────────────────────────────────
+
+
+
 class _BalanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -156,7 +156,7 @@ class _BalanceCard extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          // Watermark coin icon
+          
           Positioned(
             right: -10,
             top: -10,
@@ -194,9 +194,9 @@ class _BalanceCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Amount Grid
-// ─────────────────────────────────────────────
+
+
+
 class _AmountGrid extends StatelessWidget {
   final List<int> amounts;
   final int selected;
@@ -275,9 +275,9 @@ class _AmountGrid extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Payment Method Card
-// ─────────────────────────────────────────────
+
+
+
 class _PaymentMethodCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -296,7 +296,7 @@ class _PaymentMethodCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // ABA Logo
+          
           Container(
             width: 46,
             height: 46,
@@ -380,9 +380,9 @@ class _PaymentMethodCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Success Dialog
-// ─────────────────────────────────────────────
+
+
+
 class _SuccessDialog extends StatelessWidget {
   const _SuccessDialog();
 
@@ -396,7 +396,7 @@ class _SuccessDialog extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Animated Check Icon
+            
             TweenAnimationBuilder<double>(
               tween: Tween(begin: 0.0, end: 1.0),
               duration: const Duration(milliseconds: 500),

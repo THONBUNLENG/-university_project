@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../constants/app_color.dart';
+import 'loing_screen.dart';
 
 class SettingScreen extends StatelessWidget {
   final VoidCallback? onLogout;
@@ -12,7 +13,10 @@ class SettingScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.grey[50],
       appBar: AppBar(
-        title: const Text("Settings", style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          "Settings",
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: AppColor.buttonColor,
         foregroundColor: Colors.white,
         centerTitle: true,
@@ -38,22 +42,6 @@ class SettingScreen extends StatelessWidget {
               onTap: () {},
             ),
           ]),
-
-          const SizedBox(height: 450),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: OutlinedButton.icon(
-              onPressed: () => _showLogoutDialog(context),
-              icon: const Icon(Icons.logout_rounded, size: 20),
-              label: const Text("ចាកចេញពីគណនី"),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.redAccent,
-                side: const BorderSide(color: Colors.redAccent),
-                padding: const EdgeInsets.symmetric(vertical: 15),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              ),
-            ),
-          ),
         ],
       ),
     );
@@ -75,7 +63,6 @@ class SettingScreen extends StatelessWidget {
       child: Column(children: children),
     );
   }
-
 
   Widget _buildSectionTitle(String title) {
     return Padding(
@@ -113,8 +100,12 @@ class SettingScreen extends StatelessWidget {
         title,
         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
       ),
-      subtitle: subtitle != null ? Text(subtitle, style: const TextStyle(fontSize: 13)) : null,
-      trailing: trailing ?? const Icon(Icons.chevron_right_rounded, color: Colors.grey),
+      subtitle: subtitle != null
+          ? Text(subtitle, style: const TextStyle(fontSize: 13))
+          : null,
+      trailing:
+          trailing ??
+          const Icon(Icons.chevron_right_rounded, color: Colors.grey),
       onTap: onTap,
     );
   }
@@ -135,8 +126,16 @@ class SettingScreen extends StatelessWidget {
             onPressed: () async {
               final prefs = await SharedPreferences.getInstance();
               await prefs.clear();
-              if (ctx.mounted) Navigator.pop(ctx);
-              onLogout?.call();
+
+              if (context.mounted) {
+                Navigator.pop(context);
+
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (context) => const LoginPage()),
+                  (route) => false,
+                );
+              }
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             child: const Text("ចាកចេញ", style: TextStyle(color: Colors.white)),

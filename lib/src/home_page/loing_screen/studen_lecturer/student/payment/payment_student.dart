@@ -24,7 +24,7 @@ class MyApp extends StatelessWidget {
   }
 }
 
-// ---- Main Payment Screen with Tabs ----
+
 class PaymentScreen extends StatefulWidget {
   const PaymentScreen({super.key});
 
@@ -90,7 +90,7 @@ class _PaymentScreenState extends State<PaymentScreen>
   }
 }
 
-// ---- Tab 1: Payment ----
+
 class PaymentTabView extends StatefulWidget {
   const PaymentTabView({super.key});
 
@@ -99,7 +99,7 @@ class PaymentTabView extends StatefulWidget {
 }
 
 class _PaymentTabViewState extends State<PaymentTabView> {
-  int _selectedOption = 0; // 0 = installment, 1 = full
+  int _selectedOption = 0; 
 
   @override
   Widget build(BuildContext context) {
@@ -110,7 +110,7 @@ class _PaymentTabViewState extends State<PaymentTabView> {
         children: [
           const SizedBox(height: 12),
 
-          // Course Title Row
+          
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -169,7 +169,7 @@ class _PaymentTabViewState extends State<PaymentTabView> {
           ),
           const SizedBox(height: 12),
 
-          // Option 1: Installment
+          
           _PaymentOption(
             label: 'បង់ជាតាមគ្នា',
             amount: '304.00 USD',
@@ -178,7 +178,7 @@ class _PaymentTabViewState extends State<PaymentTabView> {
           ),
           const SizedBox(height: 10),
 
-          // Option 2: Full
+          
           _PaymentOption(
             label: 'បង់ជាស្ទង់',
             amount: '560.00 USD',
@@ -188,15 +188,15 @@ class _PaymentTabViewState extends State<PaymentTabView> {
 
           const SizedBox(height: 24),
 
-          // Proceed Button
+          
           ElevatedButton(
             onPressed: () {
               Navigator.push(context, MaterialPageRoute(builder: (context)=>PaymentDetailScreen()));
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF2D9DA8),
-              foregroundColor: Colors.white, // កំណត់ពណ៌អក្សរ និង Icon ក្នុងពេលតែមួយ
-              minimumSize: const Size(double.infinity, 48), // កំណត់ទំហំនៅទីនេះ
+              foregroundColor: Colors.white, 
+              minimumSize: const Size(double.infinity, 48), 
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -212,7 +212,7 @@ class _PaymentTabViewState extends State<PaymentTabView> {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(width: 8), // បន្ថែមគម្លាតរវាងអក្សរ និងព្រួញ
+                SizedBox(width: 8), 
                 Icon(Icons.arrow_forward, size: 18),
               ],
             ),
@@ -286,7 +286,7 @@ class _PaymentOption extends StatelessWidget {
   }
 }
 
-// ---- Tab 2: History ----
+
 class HistoryTabView extends StatelessWidget {
   const HistoryTabView({super.key});
 
@@ -404,7 +404,7 @@ class _HistoryCard extends StatelessWidget {
 
         const SizedBox(height: 8),
 
-        // Description
+        
         Text(
           transaction['desc'],
           style: const TextStyle(fontSize: 13, color: Colors.black87),
