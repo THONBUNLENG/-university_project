@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import '../../../../constants/app_color.dart';
 import '../../../../widget_cus/text_widget.dart';
 
@@ -89,7 +90,6 @@ class ChairmanMessageScreen extends StatelessWidget {
                       ),
                     ),
 
-
                     TextWidget(
                       "His Excellency Dr. Ly Chheng",
                       fontWeight: FontWeight.bold,
@@ -114,6 +114,7 @@ class ChairmanMessageScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildProfileHeader(bool isDark) {
     return Center(
       child: Column(
@@ -150,6 +151,7 @@ class ChairmanMessageScreen extends StatelessWidget {
       ),
     );
   }
+
   Widget _buildSectionTitle(String title) {
     return TextWidget(
       title,
@@ -158,6 +160,7 @@ class ChairmanMessageScreen extends StatelessWidget {
       color: const Color(0xFFB8860B),
     );
   }
+
   Widget _buildBodyText(String text, bool isDark) {
     return TextWidget(
       text,
@@ -166,6 +169,7 @@ class ChairmanMessageScreen extends StatelessWidget {
       textAlign: TextAlign.justify,
     );
   }
+
   Widget _buildFacultiesGrid(bool isDark) {
     final List<Faculty> faculties = [
       Faculty(id: 1, name: "Business Administration"),
@@ -203,7 +207,9 @@ class ChairmanMessageScreen extends StatelessWidget {
               fontSize: 11,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              color: isDark ? Colors.white.withValues(alpha: 0.8) : Colors.black87,
+              color: isDark
+                  ? Colors.white.withValues(alpha: 0.8)
+                  : Colors.black87,
             ),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -211,7 +217,15 @@ class ChairmanMessageScreen extends StatelessWidget {
           shape: StadiumBorder(
             side: BorderSide(color: AppColor.lightGold.withValues(alpha: 0.3)),
           ),
-          onPressed: () => "Selected ID: ${faculty.id}",
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    CategoryDetailScreen(name: faculty.name, id: faculty.id),
+              ),
+            );
+          },
         );
       },
     );
@@ -230,6 +244,43 @@ class ChairmanMessageScreen extends StatelessWidget {
             color: isDark ? Colors.white : Colors.black87,
           ),
         ],
+      ),
+    );
+  }
+}
+
+class CategoryDetailScreen extends StatelessWidget {
+  final int id;
+  final String name;
+
+  const CategoryDetailScreen({super.key, required this.name, required this.id});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColor.backgroundColor,
+        leading: const BackButton(color: AppColor.white),
+        title: TextWidget(
+          name,
+          color: AppColor.white,
+          fontWeight: FontWeight.bold,
+        ),
+        centerTitle: true,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Lottie.asset(
+              'assets/lottie/not-found.json',
+              width: 200,
+              height: 200,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
     );
   }

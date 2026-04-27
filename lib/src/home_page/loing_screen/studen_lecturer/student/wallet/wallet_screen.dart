@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:school_app/widget_cus/text_widget.dart';
 
 class TransactionItem {
   final String title;
@@ -88,25 +89,27 @@ class _WalletScreenState extends State<WalletScreen> {
       backgroundColor: const Color(0xFFF4F6F9),
       body: CustomScrollView(
         slivers: [
-          // Header
           SliverAppBar(
             expandedHeight: 220,
             pinned: true,
             backgroundColor: const Color(0xFF2D8A90),
-            leading: const BackButton(color: Colors.white),
-            title: const Text(
+            leading: BackButton(
+              color: Colors.white,
+              onPressed: () {
+                Navigator.pop(context);
+                Navigator.pop(context);
+              },
+            ),
+            title: TextWidget(
               'Wallet',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 20,
-              ),
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+              fontSize: 20,
             ),
             centerTitle: true,
             flexibleSpace: FlexibleSpaceBar(background: _WalletHeader()),
           ),
 
-          // Top Up Button
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -114,7 +117,6 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
           ),
 
-          // Transactions Header
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
@@ -182,9 +184,6 @@ class _WalletScreenState extends State<WalletScreen> {
   }
 }
 
-// ─────────────────────────────────────────────
-// Wallet Header
-// ─────────────────────────────────────────────
 class _WalletHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -314,9 +313,6 @@ class _WalletHeader extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Top Up Button
-// ─────────────────────────────────────────────
 class _TopUpButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -326,7 +322,7 @@ class _TopUpButton extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: const Color(0xFF2D9DA8).withOpacity(0.35),
+          color: const Color(0xFF2D9DA8).withValues(alpha: 0.35),
           width: 1.5,
         ),
         boxShadow: [
