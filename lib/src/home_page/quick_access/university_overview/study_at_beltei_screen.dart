@@ -136,7 +136,7 @@ class AccreditationScreen extends StatelessWidget {
           child: Column(
             children: [
               Image.asset(
-                'assets/images/img/img.png',
+                'assets/images/img/img1.png',
                 fit: BoxFit.contain,
               ),
               Padding(

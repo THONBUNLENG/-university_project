@@ -17,7 +17,10 @@ import 'life_item.dart';
 import 'list_item.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+    required Future<dynamic> Function() onRefreshAuth,
+  });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -149,7 +152,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         const SizedBox(width: 8),
                         Expanded(
                           child: Marquee(
-                            text: 'Welcome to BELTEL UNIVERSITY!  欢迎来到 贝尔泰国际大学！',
+                            text:
+                                'Welcome to BELTEL UNIVERSITY!  欢迎来到 贝尔泰国际大学！',
                             style: TextStyle(
                               color: isDark
                                   ? AppColor.lightGold

@@ -15,7 +15,6 @@ class MenuScreen extends StatefulWidget {
   @override
   State<MenuScreen> createState() => _MenuScreenState();
 }
-
 class _MenuScreenState extends State<MenuScreen> {
   bool _isNotificationOn = true;
   final FlutterLocalization _localization = FlutterLocalization.instance;
@@ -23,18 +22,15 @@ class _MenuScreenState extends State<MenuScreen> {
   @override
   void initState() {
     super.initState();
-
     _localization.onTranslatedLanguage = (locale) {
       if (mounted) setState(() {});
     };
   }
-
   @override
   void dispose() {
     _localization.onTranslatedLanguage = null;
     super.dispose();
   }
-
   void _showQRDialog(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
@@ -136,13 +132,10 @@ class _MenuScreenState extends State<MenuScreen> {
     final isDark = theme.brightness == Brightness.dark;
 
     final Color scaffoldBgColor = isDark
-        ? const Color(0xFF0F1115)
+        ? const Color(0xFF121212)
         : const Color(0xFFFBFBFB);
-
     final Color sectionColor = isDark ? AppColor.surfaceColor : Colors.white;
-
     final Color textColor = isDark ? Colors.white : AppColor.primaryColor;
-
     final Color dividerColor = isDark ? Colors.white10 : Colors.grey.shade100;
 
     return Scaffold(

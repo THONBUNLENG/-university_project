@@ -9,6 +9,11 @@ class StatusDialog extends StatelessWidget {
   final IconData icon;
   final String? imagePath;
   final Color iconColor;
+
+  // ✅ NEW: button colors
+  final Color btn1Color;
+  final Color btn2Color;
+
   final VoidCallback onBtn1Pressed;
   final VoidCallback onBtn2Pressed;
 
@@ -21,6 +26,11 @@ class StatusDialog extends StatelessWidget {
     this.icon = Icons.priority_high,
     this.imagePath,
     this.iconColor = AppColor.mutedRed,
+
+    // ✅ DEFAULT COLORS
+    this.btn1Color = Colors.grey,
+    this.btn2Color = AppColor.black,
+
     required this.onBtn1Pressed,
     required this.onBtn2Pressed,
   });
@@ -60,12 +70,14 @@ class StatusDialog extends StatelessWidget {
                   style: const TextStyle(fontSize: 15, color: AppColor.black),
                 ),
                 const SizedBox(height: 30),
+
                 Row(
                   children: [
+                    // ✅ Button 1
                     Expanded(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:AppColor.mutedRed,
+                          backgroundColor: btn1Color,
                           foregroundColor: AppColor.white,
                           padding: const EdgeInsets.symmetric(vertical: 15),
                           shape: RoundedRectangleBorder(
@@ -79,11 +91,12 @@ class StatusDialog extends StatelessWidget {
                         ),
                       ),
                     ),
+
                     const SizedBox(width: 15),
                     Expanded(
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColor.black,
+                          backgroundColor: btn2Color,
                           foregroundColor: AppColor.white,
                           elevation: 0,
                           padding: const EdgeInsets.symmetric(vertical: 15),
@@ -103,6 +116,7 @@ class StatusDialog extends StatelessWidget {
               ],
             ),
           ),
+
           Positioned(
             top: -50,
             child: Container(
@@ -130,10 +144,10 @@ class StatusDialog extends StatelessWidget {
                   ),
                   child: imagePath != null
                       ? Image.asset(
-                    imagePath!,
-                    color: iconColor,
-                    fit: BoxFit.contain,
-                  )
+                          imagePath!,
+                          color: iconColor,
+                          fit: BoxFit.contain,
+                        )
                       : Icon(icon, size: 40, color: iconColor),
                 ),
               ),

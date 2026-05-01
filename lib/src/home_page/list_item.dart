@@ -112,6 +112,5 @@ final List<String> imgList = [
   'https://biu-liard.vercel.app/img/home/slide1.jpg',
   'https://www.beltei.edu.kh/storage/app/posters/3/N9S6Sb6KAmdy9u6shdccCqZ5Rrdq0cmfDguNl1Qo.jpg',
   'https://www.beltei.edu.kh/asset/img/university/campus/HQ.png',
-  'https://scontent.fpnh19-1.fna.fbcdn.net/v/t39.30808-6/559572576_797537206358523_6098682773186355990_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=13d280&_nc_ohc=F6Mq7OEZJ_8Q7kNvwF0SmDF&_nc_oc=AdoFFqGntaQtY_vO_EmB6p0XDxc-tO0MJuFyu7BveIfFkXY7dOt-EhMpFIWM8ean_tU&_nc_zt=23&_nc_ht=scontent.fpnh19-1.fna&_nc_gid=D3qyqcUd8XliUUgf7YQR0Q&_nc_ss=7a3a8&oh=00_Af0b6CnMaXU1NK0q3443b1XtqliTXOetKUGsXq9YlA2xCg&oe=69EB53A4',
   'https://biu-liard.vercel.app/img/home/slide%20business.jpg',
 ];
